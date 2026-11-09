@@ -12,15 +12,15 @@ import { cn } from "@/lib/utils";
 
 const ProjectModal = lazy(() => import("./project-modal"));
 
-function ProjectPreview({ image }: { image?: string }) {
+function ProjectPreview({ image, className }: { image?: string; className?: string }) {
   return (
-    <div className="relative h-56 overflow-hidden bg-muted/40">
+    <div className={cn("relative h-56 overflow-hidden bg-muted/40", className)}>
       {image && (
         <img
           src={image}
           alt=""
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
         />
       )}
     </div>
@@ -45,31 +45,38 @@ function ProjectCard({
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-shadow duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-primary/5",
-        // Featured card (newest in current filter) gets a primary tint to mark hierarchy.
-        featured && "border-primary/25",
+        "group overflow-hidden rounded-2xl border bg-card shadow-sm transition-shadow duration-300 hover:shadow-lg hover:shadow-primary/5",
+        // Featured card (first in current filter): wide, image-led, full grid width.
+        featured
+          ? "col-span-full border-primary/25 md:grid md:grid-cols-[1.15fr_1fr] md:items-stretch"
+          : "flex flex-col hover:-translate-y-1.5",
       )}
     >
-      <div className="border-b border-border/70">
+      <div className={cn("border-b border-border/70", featured && "md:border-b-0 md:border-r")}>
         <button
           type="button"
           onClick={onOpen}
           aria-label={project.title}
-          className="block w-full cursor-zoom-in text-left"
+          className="block h-full w-full cursor-zoom-in text-left"
         >
-          <ProjectPreview image={project.image} />
+          <ProjectPreview
+            image={project.image}
+            className={featured ? "h-64 md:h-full md:min-h-[320px]" : undefined}
+          />
         </button>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-6">
+      <div className={cn("flex flex-1 flex-col gap-3 p-6", featured && "md:justify-center md:p-8")}>
         <div className="flex items-center justify-between gap-2">
           <Badge variant="secondary" className="rounded-full border">
             {project.category}
           </Badge>
           <span className="font-mono text-xs text-muted-foreground">{project.year}</span>
         </div>
-        <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
-        <p className="text-sm leading-relaxed text-muted-foreground">
+        <h3 className={cn("font-semibold tracking-tight", featured ? "text-2xl" : "text-lg")}>
+          {project.title}
+        </h3>
+        <p className={cn("leading-relaxed text-muted-foreground", featured ? "text-base" : "text-sm")}>
           {pick(project.description)}
         </p>
         <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
@@ -82,7 +89,7 @@ function ProjectCard({
             </span>
           ))}
         </div>
-        <div className="mt-2 flex items-center gap-4 border-t pt-4">
+        <div className={cn("mt-2 flex items-center gap-4 border-t pt-4", featured && "pb-1")}>
           {project.links?.live && (
             <a
               href={project.links.live}
@@ -153,7 +160,7 @@ export function Projects() {
           ))}
         </div>
 
-        <m.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <m.div layout className="grid gap-6 md:grid-cols-2">
           {filtered.map((project, i) => (
             <ProjectCard
               key={project.id}

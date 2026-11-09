@@ -7,12 +7,12 @@ export function About() {
   return (
     <section id="about" className="border-t bg-muted/30 py-24 sm:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div className="relative mx-auto w-full max-w-md">
+        <div className="relative mx-auto w-full max-w-sm">
           <div className="relative overflow-hidden rounded-3xl border bg-card shadow-md">
             <img
               src="/portrait.webp"
               alt="Hafizh Sulthan Bachtiyar"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/5] w-full object-cover"
             />
           </div>
         </div>

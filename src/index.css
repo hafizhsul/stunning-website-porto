@@ -167,8 +167,7 @@
     .animate-marquee,
     .animate-marquee-reverse,
     .animate-caret,
-    .animate-ping,
-    .shine-card:hover::before {
+    .animate-ping {
       animation: none;
     }
   }
@@ -180,45 +179,6 @@
     @supports (color: color-mix(in lab, red, red)) {
       background: color-mix(in oklch, var(--primary) 22%, transparent);
     }
-  }
-}
-
-/* Shine border on hover (dillionverma ShineBorder pattern) */
-@property --shine-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-.shine-card {
-  position: relative;
-}
-.shine-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--shine-angle),
-    transparent 25%,
-    var(--primary) 50%,
-    transparent 75%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-.shine-card:hover::before {
-  opacity: 1;
-  animation: shine-rotate 5s linear infinite;
-}
-@keyframes shine-rotate {
-  to {
-    --shine-angle: 360deg;
   }
 }
 

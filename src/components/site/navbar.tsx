@@ -112,7 +112,8 @@ export function Navbar() {
               : "border-transparent bg-transparent",
           )}
         >
-          <a href="#top" className="relative flex items-center font-semibold tracking-tight after:absolute after:-inset-3 after:content-['']">
+          <a href="#top" className="relative flex items-center gap-2 font-semibold tracking-tight after:absolute after:-inset-3 after:content-['']">
+            <img src="/logo.svg" alt="" className="size-6 rounded" />
             <span className="sm:hidden">Hafizh</span>
             <span className="hidden sm:block">Hafizh Sulthan Bachtiyar</span>
           </a>

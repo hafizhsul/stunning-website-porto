@@ -26,7 +26,7 @@ export const EN_STRINGS = {
   "nav.skills": "Skills",
   "nav.contact": "Contact",
   "hero.badge": "Open to work",
-  "hero.h1.pre": "Software engineer crafting",
+  "hero.h1.pre": "I build",
   "hero.h1.highlight": "digital products",
   "hero.h1.post": "people love to use.",
   "hero.lede":
@@ -80,7 +80,7 @@ export const ID_STRINGS: Record<keyof typeof EN_STRINGS, string> = {
   "nav.skills": "Skill",
   "nav.contact": "Kontak",
   "hero.badge": "Terbuka untuk peluang baru",
-  "hero.h1.pre": "Software engineer yang membuat",
+  "hero.h1.pre": "Saya membuat",
   "hero.h1.highlight": "produk digital",
   "hero.h1.post": "yang disukai banyak orang.",
   "hero.lede":

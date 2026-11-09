@@ -18,6 +18,7 @@ import { SectionHeading } from "@/components/site/shared";
 import { useI18n } from "@/context/i18n";
 import { SKILL_GROUPS } from "@/data/content";
 import type { Localized } from "@/data/content";
+import { cn } from "@/lib/utils";
 
 const TAG_ICONS: Record<string, { Icon: LucideIcon | IconType; color?: string }> = {
   "Hardware & software troubleshooting": { Icon: Wrench },
@@ -56,24 +57,32 @@ export function Skills() {
           title={t("skills.title")}
           description={t("skills.desc")}
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+        {/* One panel, three rows: the groups are peers, so they share a surface
+            instead of competing as three separate cards. */}
+        <div className="overflow-hidden rounded-2xl border bg-card">
           {SKILL_GROUPS.map((group, i) => (
             <div
               key={i}
-              className="shine-card group flex h-full flex-col rounded-2xl border bg-card p-6 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
+              className={cn(
+                "grid gap-5 p-6 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] sm:items-start sm:gap-8 sm:p-7",
+                i > 0 && "border-t",
+              )}
             >
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
+              <div className="flex items-start gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
                   <group.icon className="size-5" />
                 </span>
-                <h3 className="text-base font-semibold tracking-tight">
-                  {pick(group.title)}
-                </h3>
+                <div>
+                  <h3 className="text-base font-semibold tracking-tight">
+                    {pick(group.title)}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {pick(group.blurb)}
+                  </p>
+                </div>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {pick(group.blurb)}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5 sm:pt-1">
                 {group.tags.map((tag, j) => (
                   <span
                     key={j}

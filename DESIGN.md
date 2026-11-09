@@ -18,6 +18,10 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
 - Mono hanya untuk label teknis 11-13px, bukan heading besar.
 - Label `uppercase tracking-wider` hanya untuk eyebrow/kategori kecil (pendidikan, fakta, footer), bukan heading. Alasan: membedakan metadata dari isi.
 
+## Hero
+
+- Satu baris pembuka: badge status + peran mono, lalu satu headline besar selebar konten, lalu dua kolom (narasi/CTA dan kartu kode). Alasan: headline jadi fokus pertama, CTA tetap di atas lipatan di layar pendek.
+
 ## Motif
 
 - Latar dot-grid halus + parallax drift mengikuti mouse. Alasan: tekstur "kertas kerja insinyur" yang tenang, bukan dekorasi tren.
@@ -51,15 +55,15 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
 
 ## Hierarki kartu
 
-- Kartu skill seragam 3 kolom (Technical Support, Programming Languages, Tools & Systems). Alasan: ketiganya setara sebagai inventaris kemampuan.
-- Kartu proyek pertama di filter aktif bertint primary. Alasan: penanda "terbaru/unggulan" di tiap kategori.
+- Proyek pertama di filter aktif jadi kartu lebar image-led (penuh lebar grid), sisanya grid dua kolom. Alasan: hierarki konten, satu karya dipilih sebagai pembuka dan sisanya dibaca sebagai daftar.
+- Skill satu panel dengan tiga baris setara (Technical Support, Programming Languages, Tools & Systems). Alasan: ketiganya setara, jadi berbagi satu permukaan; tiga kartu terpisah membuat mereka bersaing untuk perhatian.
 - Kartu experience seragam karena timeline. Alasan: keseragaman di sini berarti kronologi, bukan hierarki.
 
 ## Motion
 
 - MOTION 1: entrance ringan sekali tampil + hover lift pada kartu.
 - Loop yang dipertahankan: ping hijau (status live "open to work"), caret kode (identitas terminal), marquee logo (inventaris teknologi tanpa interaksi).
-- Float chip hero dihapus; shine border skill hanya saat hover.
+- Float chip hero dihapus; shine border skill dihapus karena tiga kelompok skill sudah setara.
 - Semua loop mati di `prefers-reduced-motion`.
 
 ## Aksesibilitas
