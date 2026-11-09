@@ -2,7 +2,21 @@ import { m } from "framer-motion";
 import type { IconType } from "react-icons";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { useI18n } from "@/context/i18n";
 import { cn } from "@/lib/utils";
+
+/** Keyboard users land here first; hidden until focused. */
+export function SkipLink() {
+  const { t } = useI18n();
+  return (
+    <a
+      href="#content"
+      className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:border focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
+    >
+      {t("a11y.skip")}
+    </a>
+  );
+}
 
 export function Reveal({
   children,

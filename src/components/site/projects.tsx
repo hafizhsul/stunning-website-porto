@@ -20,7 +20,7 @@ function ProjectPreview({ image }: { image?: string }) {
           src={image}
           alt=""
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-110"
         />
       )}
     </div>

@@ -10,6 +10,7 @@ import { Hero } from "@/components/site/hero";
 import { Navbar } from "@/components/site/navbar";
 import { Projects } from "@/components/site/projects";
 import { Skills } from "@/components/site/skills";
+import { SkipLink } from "@/components/site/shared";
 import { TechMarquee } from "@/components/site/tech-marquee";
 import { WhatsAppCta } from "@/components/site/whatsapp-cta";
 import { I18nProvider } from "@/context/i18n";
@@ -40,10 +41,11 @@ export default function Landing() {
     <I18nProvider lang={lang}>
       <MotionConfig reducedMotion="user">
         <LazyMotion features={domMax} strict>
-          <div className="isolate min-h-screen text-foreground antialiased">
+          <div className="isolate min-h-dvh text-foreground antialiased">
+            <SkipLink />
             <SiteBackground />
             <Navbar />
-            <main>
+            <main id="content" tabIndex={-1}>
               <Hero />
               <TechMarquee />
               <Projects />

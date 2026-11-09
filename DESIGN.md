@@ -21,7 +21,7 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
 ## Motif
 
 - Latar dot-grid halus + parallax drift mengikuti mouse. Alasan: tekstur "kertas kerja insinyur" yang tenang, bukan dekorasi tren.
-- Kartu kode `developer.ts` sebagai jendela identitas ganda lapangan/software.
+- Kartu kode `developer.ts` sebagai jendela identitas ganda lapangan/software. Tanpa titik traffic-light dan tanpa chrome editor palsu: hanya nama berkas, karena dekorasi itu tidak membawa informasi.
 - Glow hanya satu: di belakang kartu kode hero sebagai focal point. About dan contact tidak pakai glow.
 
 ## Ikon
@@ -36,6 +36,11 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
 ## Badge
 
 - Satu badge fungsional: status "Open to work" di hero dengan titik hijau live. Badge dekoratif kontak dihapus. Alasan: badge hanya untuk status nyata.
+
+## CTA
+
+- Satu label per maksud: navbar dan hero memakai label sama untuk "hubungi saya" (`Get in touch` / `Hubungi saya`). Alasan: dua label berbeda untuk tujuan yang sama membingungkan dan membuang satu keputusan desain.
+- Status "open to work" hanya muncul sekali, di badge hero. Kartu profil kecil di bawah kartu kode menampilkan peran, bukan mengulang status.
 
 ## Elevasi (bayang) dan blur
 
@@ -56,3 +61,8 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
 - Loop yang dipertahankan: ping hijau (status live "open to work"), caret kode (identitas terminal), marquee logo (inventaris teknologi tanpa interaksi).
 - Float chip hero dihapus; shine border skill hanya saat hover.
 - Semua loop mati di `prefers-reduced-motion`.
+
+## Aksesibilitas
+
+- Skip link "Lewati ke konten" sebagai elemen pertama yang bisa difokus keyboard.
+- Tinggi minimum 44px untuk semua kontrol; `aria-current` menandai tautan navigasi yang aktif.

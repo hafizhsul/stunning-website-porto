@@ -20,6 +20,10 @@ function useTheme() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
+    // Keep the mobile browser chrome in step with the page surface.
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#0b0d13" : "#f9fafb");
     try {
       localStorage.setItem("theme", theme);
     } catch {
@@ -80,6 +84,15 @@ export function Navbar() {
     syncNav(scrollY.get());
   }, [scrollY, syncNav]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
@@ -109,6 +122,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                aria-current={active === link.href.slice(1) ? "true" : undefined}
                 className={cn(
                   "relative rounded-md px-3 py-1.5 text-sm transition-colors after:absolute after:-inset-3 after:content-['']",
                   active === link.href.slice(1)
@@ -146,7 +160,7 @@ export function Navbar() {
             </div>
             <ThemeToggle />
             <Button asChild size="sm" className="relative hidden h-8 min-h-0 shrink-0 px-3 py-0 text-[13px] after:absolute after:-inset-2 after:content-[''] sm:inline-flex">
-              <a href="#contact">{t("nav.hire")}</a>
+              <a href="#contact">{t("hero.cta2")}</a>
             </Button>
             <button
               type="button"
@@ -191,7 +205,7 @@ export function Navbar() {
                 <div className="flex items-center gap-2">
                   <Button asChild size="sm" className="flex-1">
                     <a href="#contact" onClick={() => setMenuOpen(false)}>
-                      {t("nav.hire")}
+                      {t("hero.cta2")}
                     </a>
                   </Button>
                 </div>

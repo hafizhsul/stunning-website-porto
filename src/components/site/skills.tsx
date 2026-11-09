@@ -56,7 +56,7 @@ export function Skills() {
           title={t("skills.title")}
           description={t("skills.desc")}
         />
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, i) => (
             <div
               key={i}

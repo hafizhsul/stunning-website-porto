@@ -10,7 +10,7 @@ import { SOCIALS } from "@/data/content";
 export function Hero() {
   const { t } = useI18n();
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 lg:pb-60">
+    <section id="top" className="relative overflow-hidden pt-24 pb-16 sm:pt-28 lg:pb-48">
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
         <m.div
           initial={{ opacity: 0, y: 28 }}
@@ -100,10 +100,7 @@ export function Hero() {
           {/* code card: solid surface; the hero glow behind it is the single focus accent */}
           <div className="relative overflow-hidden rounded-2xl border bg-card shadow-xl shadow-primary/5">
             <div className="flex items-center gap-2 border-b bg-muted/50 px-4 py-3">
-              <span className="size-2.5 rounded-full bg-red-400/80" />
-              <span className="size-2.5 rounded-full bg-yellow-400/80" />
-              <span className="size-2.5 rounded-full bg-green-400/80" />
-              <span className="ml-3 flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                 <Terminal className="size-3.5" />
                 developer.ts
               </span>
@@ -213,9 +210,8 @@ export function Hero() {
             />
             <span>
               <span className="block text-sm font-semibold leading-none">Hafizh Sulthan Bachtiyar</span>
-              <span className="mt-1.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                <span className="size-1.5 rounded-full bg-emerald-500" />
-                {t("hero.status")}
+              <span className="mt-1.5 block text-[11px] text-muted-foreground">
+                Software Engineer
               </span>
             </span>
           </div>

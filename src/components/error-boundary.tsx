@@ -18,7 +18,7 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.error) {
       return (
-        <div className="grid min-h-screen place-items-center px-6 text-center">
+        <div className="grid min-h-dvh place-items-center px-6 text-center">
           <div className="max-w-sm">
             <h1 className="text-xl font-semibold tracking-tight">Something broke.</h1>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
