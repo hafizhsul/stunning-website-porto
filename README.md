@@ -32,5 +32,6 @@ npm test      # node --test, pure helpers
 
 ## Notes
 
+- Locales are path-based: `/` is English, `/id` is Indonesian. `hreflang` alternates and both URLs are in `sitemap.xml`.
 - `lucide-react` is pinned to `^0.555.0`: 1.x removed the brand icons (GitHub / LinkedIn / Twitter) the design uses.
 - `tsconfig.app.json` adds the `@/` path alias.
