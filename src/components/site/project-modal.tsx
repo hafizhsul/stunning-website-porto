@@ -1,11 +1,40 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { useI18n } from "@/context/i18n";
 import type { Project } from "@/data/content";
+import { getTrapTarget, stepIndex } from "@/lib/portfolio";
 
+/**
+ * Keeps the last opened project around while the exit animation runs, so the
+ * dialog does not go blank mid-close.
+ */
 export default function ProjectModal({
+  project,
+  onClose,
+}: {
+  project: Project | null;
+  onClose: () => void;
+}) {
+  const [last, setLast] = useState<Project | null>(null);
+
+  useEffect(() => {
+    if (project) setLast(project);
+  }, [project]);
+
+  const shown = project ?? last;
+
+  return (
+    <AnimatePresence>
+      {project && shown && (
+        <ModalContent key={shown.id} project={shown} onClose={onClose} />
+      )}
+    </AnimatePresence>
+  );
+}
+
+function ModalContent({
   project,
   onClose,
 }: {
@@ -32,10 +61,6 @@ export default function ProjectModal({
   closeRef.current = onClose;
 
   useEffect(() => {
-    setIdx(0);
-  }, [project.id]);
-
-  useEffect(() => {
     // Move focus explicitly into the dialog (autoFocus is unreliable).
     dialogRef.current
       ?.querySelector<HTMLElement>('button[aria-label="Close"]')
@@ -54,20 +79,16 @@ export default function ProjectModal({
             'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
           ),
         ).filter((el) => el.offsetParent !== null);
-        if (items.length === 0) return;
-        const first = items[0]!;
-        const last = items[items.length - 1]!;
-        if (e.shiftKey && document.activeElement === first) {
+        const activeIndex = items.indexOf(document.activeElement as HTMLElement);
+        const target = getTrapTarget(activeIndex, items.length, e.shiftKey);
+        if (target !== null) {
           e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
+          items[target]!.focus();
         }
         return;
       }
-      if (e.key === "ArrowRight") setIdx((i) => Math.min(i + 1, gallery.length - 1));
-      if (e.key === "ArrowLeft") setIdx((i) => Math.max(i - 1, 0));
+      if (e.key === "ArrowRight") setIdx((i) => stepIndex(i, 1, gallery.length));
+      if (e.key === "ArrowLeft") setIdx((i) => stepIndex(i, -1, gallery.length));
     };
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -102,14 +123,14 @@ export default function ProjectModal({
   }, [gallery.length]);
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={() => closeRef.current()}
     >
-      <motion.div
+      <m.div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
@@ -134,7 +155,7 @@ export default function ProjectModal({
         <div className="max-h-[85vh] overflow-y-auto">
           <div className="relative overflow-hidden border-b bg-zinc-950">
             <AnimatePresence initial={false} mode="popLayout">
-              <motion.img
+              <m.img
                 key={gallery[idx] ?? project.id}
                 src={gallery[idx]}
                 alt={`${project.title} screenshot ${idx + 1}`}
@@ -144,8 +165,8 @@ export default function ProjectModal({
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.15}
                 onDragEnd={(_, info) => {
-                  if (info.offset.x < -60) setIdx((i) => Math.min(i + 1, gallery.length - 1));
-                  else if (info.offset.x > 60) setIdx((i) => Math.max(i - 1, 0));
+                  if (info.offset.x < -60) setIdx((i) => stepIndex(i, 1, gallery.length));
+                  else if (info.offset.x > 60) setIdx((i) => stepIndex(i, -1, gallery.length));
                 }}
                 initial={{ opacity: 0, x: 24 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -160,7 +181,7 @@ export default function ProjectModal({
                 {idx > 0 && (
                   <button
                     type="button"
-                    onClick={() => setIdx((i) => i - 1)}
+                    onClick={() => setIdx((i) => stepIndex(i, -1, gallery.length))}
                     aria-label="Previous screenshot"
                     className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
                   >
@@ -170,7 +191,7 @@ export default function ProjectModal({
                 {idx < gallery.length - 1 && (
                   <button
                     type="button"
-                    onClick={() => setIdx((i) => i + 1)}
+                    onClick={() => setIdx((i) => stepIndex(i, 1, gallery.length))}
                     aria-label="Next screenshot"
                     className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70"
                   >
@@ -233,7 +254,7 @@ export default function ProjectModal({
             )}
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

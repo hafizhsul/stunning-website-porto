@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, Terminal } from "lucide-react";
 import { SiKotlin, SiLaravel, SiPhp } from "react-icons/si";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +12,7 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-16 sm:pt-40 lg:pb-60">
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -84,9 +84,9 @@ export function Hero() {
               </a>
             ))}
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 28, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
@@ -219,7 +219,7 @@ export function Hero() {
               </span>
             </span>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

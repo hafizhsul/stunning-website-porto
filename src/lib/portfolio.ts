@@ -25,3 +25,24 @@ export function filterProjects<T extends { category: string }>(
     ? projects
     : projects.filter((project) => project.category === filter);
 }
+
+/** Clamp `current + delta` into `[0, length - 1]`. */
+export function stepIndex(current: number, delta: number, length: number): number {
+  if (length <= 0) return 0;
+  return Math.min(Math.max(current + delta, 0), length - 1);
+}
+
+/**
+ * Index to move focus to when Tab is pressed inside a focus trap.
+ * Returns null when the browser default is already correct.
+ */
+export function getTrapTarget(
+  activeIndex: number,
+  count: number,
+  shift: boolean,
+): number | null {
+  if (count <= 0) return null;
+  if (shift && activeIndex === 0) return count - 1;
+  if (!shift && activeIndex === count - 1) return 0;
+  return null;
+}

@@ -1,11 +1,11 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/shared";
 import { useI18n } from "@/context/i18n";
-import { FILTERS, PROJECTS } from "@/data/content";
+import { FILTERS, GITHUB_URL, PROJECTS } from "@/data/content";
 import type { Filter, Project } from "@/data/content";
 import { filterProjects } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
@@ -38,7 +38,7 @@ function ProjectCard({
 }) {
   const { t, pick } = useI18n();
   return (
-    <motion.article
+    <m.article
       layout
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -116,7 +116,7 @@ function ProjectCard({
           </button>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -125,11 +125,6 @@ export function Projects() {
   const [filter, setFilter] = useState<Filter>("All");
   const [active, setActive] = useState<Project | null>(null);
   const filtered = filterProjects(PROJECTS, filter);
-
-  // Warm the lazy modal chunk after first paint so opening feels instant.
-  useEffect(() => {
-    void import("./project-modal");
-  }, []);
 
   return (
     <section id="work" className="py-24 sm:py-28">
@@ -158,7 +153,7 @@ export function Projects() {
           ))}
         </div>
 
-        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <m.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project, i) => (
             <ProjectCard
               key={project.id}
@@ -167,7 +162,7 @@ export function Projects() {
               featured={i === 0}
             />
           ))}
-        </motion.div>
+        </m.div>
 
         {filtered.length === 0 && (
           <div className="mx-auto max-w-md rounded-2xl border bg-card p-8 text-center">
@@ -186,7 +181,7 @@ export function Projects() {
 
         <div className="mt-12 text-center">
           <Button asChild variant="outline">
-            <a href="https://github.com/hafizhsul" target="_blank" rel="noreferrer">
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer">
               {t("proj.more")}
               <ArrowUpRight className="size-4" />
             </a>
@@ -194,11 +189,9 @@ export function Projects() {
         </div>
       </div>
 
-      {active && (
-        <Suspense fallback={null}>
-          <ProjectModal project={active} onClose={() => setActive(null)} />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <ProjectModal project={active} onClose={() => setActive(null)} />
+      </Suspense>
     </section>
   );
 }

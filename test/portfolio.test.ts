@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { filterProjects, getActiveSection } from "../src/lib/portfolio.ts";
+import { filterProjects, getActiveSection, getTrapTarget, stepIndex } from "../src/lib/portfolio.ts";
 
 test("getActiveSection: empty list returns empty string", () => {
   assert.equal(getActiveSection([], 500), "");
@@ -44,4 +44,21 @@ test("filterProjects: matches by category, unknown yields empty", () => {
     ["b", "c"],
   );
   assert.equal(filterProjects(projects, "Backend").length, 0);
+});
+
+test("stepIndex: clamps at both ends", () => {
+  assert.equal(stepIndex(0, 1, 3), 1);
+  assert.equal(stepIndex(2, 1, 3), 2);
+  assert.equal(stepIndex(0, -1, 3), 0);
+  assert.equal(stepIndex(1, -1, 3), 0);
+  assert.equal(stepIndex(0, 1, 0), 0);
+});
+
+test("getTrapTarget: wraps forward from last and backward from first", () => {
+  assert.equal(getTrapTarget(0, 3, true), 2);
+  assert.equal(getTrapTarget(2, 3, false), 0);
+  assert.equal(getTrapTarget(1, 3, false), null);
+  assert.equal(getTrapTarget(1, 3, true), null);
+  assert.equal(getTrapTarget(-1, 3, false), null);
+  assert.equal(getTrapTarget(0, 0, false), null);
 });

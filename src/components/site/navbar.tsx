@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, m, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -43,7 +43,7 @@ function ThemeToggle() {
       className="relative grid size-8 shrink-0 place-items-center rounded-md border bg-card text-muted-foreground transition-colors after:absolute after:-inset-2 after:content-[''] hover:text-foreground"
     >
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+        <m.span
           key={theme}
           initial={{ rotate: -90, opacity: 0 }}
           animate={{ rotate: 0, opacity: 1 }}
@@ -52,7 +52,7 @@ function ThemeToggle() {
           className="grid place-items-center"
         >
           {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </button>
   );
@@ -158,7 +158,7 @@ export function Navbar() {
             </button>
           </div>
 
-          <motion.div
+          <m.div
             style={{ scaleX: scrollYProgress }}
             className={cn(
               "absolute inset-x-4 -bottom-px h-px origin-left bg-primary/60",
@@ -169,7 +169,7 @@ export function Navbar() {
 
         <AnimatePresence>
           {menuOpen && (
-            <motion.div
+            <m.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -196,7 +196,7 @@ export function Navbar() {
                   </Button>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

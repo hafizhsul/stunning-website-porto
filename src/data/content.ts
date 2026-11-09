@@ -150,11 +150,21 @@ export const NAV_LINKS = [
   { label: { en: "Contact", id: "Kontak" }, href: "#contact" },
 ];
 
+// contact
+
+export const EMAIL = "hafizhbachtiyar123@gmail.com";
+export const GITHUB_URL = "https://github.com/hafizhsul";
+export const LINKEDIN_URL = "https://linkedin.com/in/hafizhsulthan";
+export const WHATSAPP_URL = "https://wa.me/6282235769474";
+export const WHATSAPP_MESSAGE = `${WHATSAPP_URL}?text=${encodeURIComponent(
+  "Hi Hafizh, I saw your portfolio and would like to discuss a project.",
+)}`;
+
 export const SOCIALS = [
-  { icon: Github, href: "https://github.com/hafizhsul", label: "GitHub" },
-  { icon: MessageCircle, href: "https://wa.me/6282235769474", label: "WhatsApp" },
-  { icon: Linkedin, href: "https://linkedin.com/in/hafizhsulthan", label: "LinkedIn" },
-  { icon: Mail, href: "mailto:hafizhbachtiyar123@gmail.com", label: "Email" },
+  { icon: Github, href: GITHUB_URL, label: "GitHub" },
+  { icon: MessageCircle, href: WHATSAPP_URL, label: "WhatsApp" },
+  { icon: Linkedin, href: LINKEDIN_URL, label: "LinkedIn" },
+  { icon: Mail, href: `mailto:${EMAIL}`, label: "Email" },
 ];
 
 export const TECH = [
@@ -177,7 +187,7 @@ export const TECH = [
   "Framer Motion",
 ];
 
-export const FILTERS = ["All", "Full-stack", "Frontend", "Backend", "Mobile", "Open source"] as const;
+export const FILTERS = ["All", "Full-stack", "Frontend", "Mobile"] as const;
 export type Filter = (typeof FILTERS)[number];
 
 export interface Project {
@@ -459,7 +469,7 @@ export const FACTS: Fact[] = [
     icon: Github,
     label: { en: "GitHub", id: "GitHub" },
     value: "@hafizhsul",
-    href: "https://github.com/hafizhsul",
+    href: GITHUB_URL,
   },
   { icon: Braces, label: { en: "Focus", id: "Fokus" }, value: "IT Support & Software Dev" },
   {

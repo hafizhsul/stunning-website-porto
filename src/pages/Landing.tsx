@@ -1,4 +1,4 @@
-import { MotionConfig } from "framer-motion";
+import { LazyMotion, MotionConfig, domMax } from "framer-motion";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { About } from "@/components/site/about";
@@ -39,21 +39,23 @@ export default function Landing() {
   return (
     <I18nProvider lang={lang}>
       <MotionConfig reducedMotion="user">
-        <div className="isolate min-h-screen text-foreground antialiased">
-          <SiteBackground />
-          <Navbar />
-          <main>
-            <Hero />
-            <TechMarquee />
-            <Projects />
-            <About />
-            <Experience />
-            <Skills />
-            <Contact />
-          </main>
-          <Footer />
-          <WhatsAppCta />
-        </div>
+        <LazyMotion features={domMax} strict>
+          <div className="isolate min-h-screen text-foreground antialiased">
+            <SiteBackground />
+            <Navbar />
+            <main>
+              <Hero />
+              <TechMarquee />
+              <Projects />
+              <About />
+              <Experience />
+              <Skills />
+              <Contact />
+            </main>
+            <Footer />
+            <WhatsAppCta />
+          </div>
+        </LazyMotion>
       </MotionConfig>
     </I18nProvider>
   );
