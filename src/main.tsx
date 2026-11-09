@@ -14,6 +14,7 @@ createRoot(document.getElementById("root")!).render(
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={<Landing />} />
+          <Route path="/id" element={<Landing />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </ErrorBoundary>

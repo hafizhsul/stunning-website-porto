@@ -1,4 +1,6 @@
 import { MotionConfig } from "framer-motion";
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { About } from "@/components/site/about";
 import { SiteBackground } from "@/components/site/background";
 import { Contact } from "@/components/site/contact";
@@ -11,10 +13,31 @@ import { Skills } from "@/components/site/skills";
 import { TechMarquee } from "@/components/site/tech-marquee";
 import { WhatsAppCta } from "@/components/site/whatsapp-cta";
 import { I18nProvider } from "@/context/i18n";
+import type { Lang } from "@/data/content";
 
 export default function Landing() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const lang: Lang = pathname === "/id" ? "id" : "en";
+
+  // One-time courtesy redirect for Indonesian browsers that never chose a
+  // language. Crawlers and explicit choices always see the requested path.
+  useEffect(() => {
+    if (lang === "id") return;
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("lang");
+    } catch {
+      // storage unavailable: fall through to the browser hint
+    }
+    if (saved) return;
+    if (navigator.language?.toLowerCase().startsWith("id")) {
+      navigate("/id", { replace: true });
+    }
+  }, [lang, navigate]);
+
   return (
-    <I18nProvider>
+    <I18nProvider lang={lang}>
       <MotionConfig reducedMotion="user">
         <div className="isolate min-h-screen text-foreground antialiased">
           <SiteBackground />

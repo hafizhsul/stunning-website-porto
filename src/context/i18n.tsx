@@ -1,11 +1,5 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { useNavigate } from "react-router";
 import { STRINGS, resolve } from "@/data/content";
 import type { I18nKey, Lang, Localized } from "@/data/content";
 
@@ -27,32 +21,29 @@ export function useI18n() {
   return useContext(I18nContext);
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => {
-    try {
-      return localStorage.getItem("lang") === "id" ? "id" : "en";
-    } catch {
-      return "en";
-    }
-  });
+/** Path is the source of truth for the locale: `/` is English, `/id` is Indonesian. */
+export function I18nProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
+  const navigate = useNavigate();
 
   useEffect(() => {
-    try {
-      localStorage.setItem("lang", lang);
-    } catch {
-      // ignore storage errors (private mode, etc.)
-    }
     document.documentElement.lang = lang;
   }, [lang]);
 
   const value = useMemo<I18n>(
     () => ({
       lang,
-      setLang,
+      setLang: (next) => {
+        try {
+          localStorage.setItem("lang", next);
+        } catch {
+          // ignore storage errors (private mode, etc.)
+        }
+        navigate(next === "id" ? "/id" : "/");
+      },
       t: (key) => STRINGS[lang][key],
       pick: (value) => resolve(value, lang),
     }),
-    [lang],
+    [lang, navigate],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
