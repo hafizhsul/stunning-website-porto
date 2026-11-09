@@ -2,7 +2,7 @@ import { Download, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/shared";
 import { useI18n } from "@/context/i18n";
-import { SOCIALS } from "@/data/content";
+import { EMAIL, SOCIALS } from "@/data/content";
 
 export function Contact() {
   const { t } = useI18n();
@@ -20,9 +20,9 @@ export function Contact() {
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 <Button asChild size="lg">
-                  <a href="mailto:hafizhbachtiyar123@gmail.com">
+                  <a href={`mailto:${EMAIL}`}>
                     <Mail className="size-4" />
-                    hafizhbachtiyar123@gmail.com
+                    {EMAIL}
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="outline">

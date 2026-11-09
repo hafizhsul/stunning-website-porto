@@ -1,6 +1,6 @@
 import { Heart } from "lucide-react";
 import { useI18n } from "@/context/i18n";
-import { NAV_LINKS } from "@/data/content";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, NAV_LINKS } from "@/data/content";
 
 export function Footer() {
   const { t, pick } = useI18n();
@@ -43,7 +43,7 @@ export function Footer() {
               <ul className="mt-3 space-y-2">
                 <li>
                   <a
-                    href="mailto:hafizhbachtiyar123@gmail.com"
+                    href={`mailto:${EMAIL}`}
                     className="text-sm text-foreground/70 transition-colors hover:text-primary"
                   >
                     Email
@@ -51,7 +51,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://github.com/hafizhsul"
+                    href={GITHUB_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="text-sm text-foreground/70 transition-colors hover:text-primary"
@@ -61,7 +61,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://linkedin.com/in/hafizhsulthan"
+                    href={LINKEDIN_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="text-sm text-foreground/70 transition-colors hover:text-primary"

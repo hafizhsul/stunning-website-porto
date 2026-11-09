@@ -1,9 +1,10 @@
 import { MessageCircle } from "lucide-react";
+import { WHATSAPP_MESSAGE } from "@/data/content";
 
 export function WhatsAppCta() {
   return (
     <a
-      href="https://wa.me/6282235769474?text=Hi%20Hafizh%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+      href={WHATSAPP_MESSAGE}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
