@@ -1,0 +1,238 @@
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  CASE_STUDIES,
+  PROFILE,
+  type CaseStudy,
+  type ProjectCategory,
+} from '../data/portfolioData';
+
+interface SelectedWorksSectionProps {
+  activeCategory: ProjectCategory;
+  onSelectCategory: (category: ProjectCategory) => void;
+  onOpenCaseStudy: (study: CaseStudy) => void;
+}
+
+const CATEGORIES: ProjectCategory[] = ['All Work', 'Mobile', 'Frontend', 'Full-stack'];
+
+function ProjectImage({ study }: { study: CaseStudy }) {
+  const [hasError, setHasError] = useState(false);
+
+  if (hasError) {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-[#121216] p-8">
+        <p className="font-display text-xl font-bold text-white">{study.title}</p>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={study.image}
+      alt={study.imageAlt}
+      referrerPolicy="no-referrer"
+      onError={() => setHasError(true)}
+      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+    />
+  );
+}
+
+function GlassProjectCard({
+  study,
+  index,
+  spanClass,
+  prefersReducedMotion,
+  onOpenCaseStudy,
+}: {
+  study: CaseStudy;
+  index: number;
+  spanClass: string;
+  prefersReducedMotion: boolean | null;
+  onOpenCaseStudy: (study: CaseStudy) => void;
+}) {
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (prefersReducedMotion || event.pointerType === 'touch') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    setSpotlight({ x, y, active: true });
+  };
+
+  return (
+    <motion.article
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.28,
+        delay: prefersReducedMotion ? 0 : Math.min(index * 0.04, 0.16),
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
+      className={`${spanClass} group relative overflow-hidden rounded-3xl liquid-glass hover:border-white/[0.26] transition-[border-color,box-shadow] duration-200`}
+    >
+      {/* Top Specular Glass Rim Catch-Light */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-6 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent"
+      />
+
+      {/* Pointer-Tracked Optical Sheen (desktop only) */}
+      {!prefersReducedMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+          style={{
+            opacity: spotlight.active ? 1 : 0,
+            background: `radial-gradient(380px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255, 255, 255, 0.12), rgba(255, 85, 26, 0.05) 36%, transparent 66%)`,
+          }}
+        />
+      )}
+
+      <button
+        type="button"
+        onClick={() => onOpenCaseStudy(study)}
+        className="relative z-10 flex h-full w-full flex-col text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF551A] rounded-3xl"
+      >
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#09090D]">
+          <ProjectImage study={study} />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B10]/65 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-25"
+          />
+        </div>
+
+        <div className="flex items-center justify-between gap-4 p-5 sm:p-6">
+          <div className="min-w-0">
+            <h3 className="font-display text-lg md:text-xl font-bold tracking-tight text-white truncate">
+              {study.title}
+            </h3>
+            <p className="mt-1 text-xs text-zinc-400 truncate">
+              {study.category} · {study.stack.slice(0, 2).join(' / ')} ·{' '}
+              <span className="font-mono tabular-nums">{study.year}</span>
+            </p>
+          </div>
+
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full liquid-glass-subtle text-zinc-200 transition-all duration-200 group-hover:border-[#FF551A] group-hover:bg-[#FF551A] group-hover:text-white">
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]"
+              aria-hidden="true"
+            />
+          </span>
+        </div>
+      </button>
+    </motion.article>
+  );
+}
+
+export function SelectedWorksSection({
+  activeCategory,
+  onSelectCategory,
+  onOpenCaseStudy,
+}: SelectedWorksSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  const filteredStudies =
+    activeCategory === 'All Work'
+      ? CASE_STUDIES
+      : CASE_STUDIES.filter((study) => study.category === activeCategory);
+
+  // Balanced responsive spans across phone (1-col), tablet (2-col), and desktop (asymmetric bento)
+  const getSpanClass = (index: number, total: number) => {
+    if (total === 1) return 'md:col-span-12';
+    if (total === 2) return 'md:col-span-6';
+    if (total === 3) return index === 0 ? 'md:col-span-12' : 'md:col-span-6';
+    if (index === 0) return 'md:col-span-6 lg:col-span-7';
+    if (index === 1) return 'md:col-span-6 lg:col-span-5';
+    if (index === 2) return 'md:col-span-6 lg:col-span-5';
+    if (index === 3) return 'md:col-span-6 lg:col-span-7';
+    return 'md:col-span-12';
+  };
+
+  return (
+    <section
+      id="work"
+      className="mx-auto max-w-[1280px] px-5 sm:px-6 md:px-10 py-14 sm:py-16 md:py-24 border-t border-white/[0.08]"
+    >
+      {/* Simple Header & Liquid Glass Filter Capsule */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-12">
+        <div>
+          <p className="text-sm font-semibold text-[#FF551A] mb-2.5 sm:mb-3">Selected Work</p>
+          <h2 className="font-display text-[clamp(1.85rem,5vw,2.85rem)] md:text-[clamp(1.9rem,3.4vw,2.85rem)] font-bold leading-[1.1] tracking-[-0.03em] text-white">
+            Featured Projects
+          </h2>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Filter projects by category"
+          className="no-scrollbar inline-flex items-center gap-1 rounded-full liquid-glass-subtle p-1 self-start md:self-auto overflow-x-auto max-w-full"
+        >
+          {CATEGORIES.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => onSelectCategory(category)}
+                className={`relative rounded-full px-3.5 sm:px-4 py-2 text-xs md:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
+                  isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="work-filter-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full liquid-glass-lens"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Smooth Cross-Faded Category Grid (eliminates FLIP stretch when switching back to All Work) */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeCategory}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6"
+        >
+          {filteredStudies.map((study, idx) => (
+            <GlassProjectCard
+              key={study.id}
+              study={study}
+              index={idx}
+              spanClass={getSpanClass(idx, filteredStudies.length)}
+              prefersReducedMotion={prefersReducedMotion}
+              onOpenCaseStudy={onOpenCaseStudy}
+            />
+          ))}
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Quiet GitHub Link */}
+      <div className="mt-8 sm:mt-10 flex justify-center sm:justify-end">
+        <a
+          href={PROFILE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-10 items-center gap-2 rounded-full liquid-glass-subtle px-4.5 text-xs font-medium text-zinc-200 hover:border-white/28 hover:text-white transition-colors"
+        >
+          <span>More on GitHub</span>
+          <ArrowUpRight className="h-3.5 w-3.5 text-[#FF7340]" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
+}

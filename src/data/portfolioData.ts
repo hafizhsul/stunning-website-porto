@@ -1,0 +1,438 @@
+import sakuStudioPreview from '../assets/images/saku_studio_preview_1796850219557.jpg';
+import intervalfitStudioPreview from '../assets/images/intervalfit_studio_preview_1796850217218.jpg';
+import stuntzillaStudioPreview from '../assets/images/stuntzilla_studio_preview_1796850217979.jpg';
+
+export type ProjectCategory = 'All Work' | 'Mobile' | 'Frontend' | 'Full-stack';
+
+export interface DisciplineItem {
+  index: string;
+  title: string;
+  targetSection: 'work' | 'experience';
+  filterCategory?: ProjectCategory;
+  skillIndex?: number;
+}
+
+export interface ImpactMetric {
+  value: string;
+  label: string;
+  context: string;
+}
+
+export interface ProjectHighlight {
+  label: string;
+  value: string;
+}
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  client: string;
+  year: string;
+  category: Exclude<ProjectCategory, 'All Work'>;
+  sector: string;
+  role: string;
+  stack: string[];
+  image: string;
+  gallery: string[];
+  imageAlt: string;
+  featuredSpan: 'wide' | 'standard';
+  summary: string;
+  outcomeHeadline: string;
+  overview: string;
+  architectureNote: string;
+  userFocusNote: string;
+  highlights: string[];
+  metrics: ProjectHighlight[];
+  links?: {
+    live?: string;
+    source?: string;
+  };
+  projectInquiryScope: string;
+}
+
+export interface SkillGroup {
+  index: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  capabilities: string[];
+  focusPrinciple: string;
+}
+
+export interface ExperienceItem {
+  period: string;
+  role: string;
+  company: string;
+  location: string;
+  points: string[];
+  tags: string[];
+}
+
+export interface SocialLink {
+  label: string;
+  handle: string;
+  href: string;
+}
+
+export const PROFILE = {
+  fullName: 'Hafizh Sulthan Bachtiyar',
+  shortName: 'Hafizh Sulthan',
+  roleTitle: 'Software Engineer',
+  location: 'East Java, Indonesia',
+  email: 'hafizhbachtiyar123@gmail.com',
+  githubUrl: 'https://github.com/hafizhsul',
+  githubHandle: '@hafizhsul',
+  linkedinUrl: 'https://linkedin.com/in/hafizhsulthan',
+  whatsappUrl: 'https://wa.me/6282235769474',
+  portraitImage: '/assets/hafizh/portrait.webp',
+  heroBackdropImage: '/assets/hafizh/hero-cutout.png',
+  education: {
+    degree: "Associate's Degree in Information Technology (D3 Teknologi Informasi)",
+    institution: 'Politeknik Negeri Madiun',
+    details: '2021 – 2024 · GPA 3.67 / 4.00 · MSIB Batch 6',
+  },
+};
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  { label: 'GitHub', handle: '@hafizhsul', href: 'https://github.com/hafizhsul' },
+  { label: 'LinkedIn', handle: 'in/hafizhsulthan', href: 'https://linkedin.com/in/hafizhsulthan' },
+  { label: 'WhatsApp', handle: '+62 822-3576-9474', href: 'https://wa.me/6282235769474' },
+  { label: 'Email', handle: 'hafizhbachtiyar123@gmail.com', href: 'mailto:hafizhbachtiyar123@gmail.com' },
+];
+
+export const HERO_DISCIPLINES: DisciplineItem[] = [
+  {
+    index: '01',
+    title: 'Full-Stack Web',
+    targetSection: 'work',
+    filterCategory: 'Full-stack',
+  },
+  {
+    index: '02',
+    title: 'Mobile Apps',
+    targetSection: 'work',
+    filterCategory: 'Mobile',
+  },
+  {
+    index: '03',
+    title: 'Frontend & Tools',
+    targetSection: 'work',
+    filterCategory: 'Frontend',
+  },
+  {
+    index: '04',
+    title: 'IT Support & IoT',
+    targetSection: 'experience',
+    skillIndex: 0,
+  },
+];
+
+export const IMPACT_METRICS: ImpactMetric[] = [
+  {
+    value: '5',
+    label: 'Featured products shipped',
+    context: 'Mobile apps, AI gateway directory, and enterprise procurement web',
+  },
+  {
+    value: '50+',
+    label: 'Vendor accounts supported',
+    context: 'Maintained & resolved access workflows on PT INKA e-Procurement',
+  },
+  {
+    value: '3.67',
+    label: 'IT Diploma GPA (of 4.00)',
+    context: 'Politeknik Negeri Madiun · D3 Teknologi Informasi · MSIB Batch 6',
+  },
+  {
+    value: '5 Roles',
+    label: 'Engineering & field ops',
+    context: 'PT INKA, Kominfo Ngawi, Bangkit Academy, Eforel, CV Pramita',
+  },
+];
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'saku',
+    title: 'Saku',
+    client: 'Personal Product',
+    year: '2026',
+    category: 'Mobile',
+    sector: 'Personal Finance',
+    role: 'Mobile Engineer & UI Designer',
+    stack: ['React Native', 'Expo', 'TypeScript'],
+    image: sakuStudioPreview,
+    gallery: [sakuStudioPreview],
+    imageAlt: 'Saku personal finance tracker staged on matte-black smartphones over dark obsidian slate',
+    featuredSpan: 'wide',
+    summary:
+      'Calm personal finance tracker for recording income & expenses, monthly budgets, and automatic recurring transactions—built offline-first so data stays private on device.',
+    outcomeHeadline: 'Offline-first privacy with automated recurring ledger',
+    overview:
+      'Many personal budgeting apps overwhelm users with cloud sign-ups, ads, and cluttered financial charts. Saku was designed as a calm, frictionless daily ledger built with React Native, Expo, and TypeScript.',
+    architectureNote:
+      'Local-first storage architecture with zero mandatory backend sync, instant transaction entry, and scheduled recurring rules that execute reliably offline.',
+    userFocusNote:
+      'Clean hierarchy across Home, History, Analytics, Budget Allocation, and Quick-Add flows designed for daily 10-second expense logging.',
+    highlights: [
+      'Designed and built complete multi-screen budgeting flows: overview, history, analytics, budget allocation, and transaction detail views.',
+      'Engineered automatic recurring income and expense scheduling directly on-device without requiring an external account.',
+      'Maintained strict TypeScript safety across Expo navigation, local persistence, and category breakdown calculations.',
+    ],
+    metrics: [
+      { label: 'Architecture', value: '100% Offline-First' },
+      { label: 'Core Stack', value: 'React Native · Expo' },
+      { label: 'Release', value: 'Open Source (2026)' },
+    ],
+    links: {
+      source: 'https://github.com/hafizhsul/saku',
+    },
+    projectInquiryScope: 'Mobile App Development',
+  },
+  {
+    id: 'router-watch',
+    title: 'Router Watch',
+    client: 'Open Source Tool',
+    year: '2026',
+    category: 'Frontend',
+    sector: 'Developer Tools',
+    role: 'Frontend Engineer',
+    stack: ['JavaScript', 'Vite', 'i18n'],
+    image: '/assets/hafizh/router-watch.webp',
+    gallery: ['/assets/hafizh/router-watch.webp', '/assets/hafizh/router-watch-2.webp'],
+    imageAlt: 'Router Watch static directory interface showing AI API gateways with free signup credits',
+    featuredSpan: 'standard',
+    summary:
+      "A fast static directory of AI API gateways offering free signup credits, sourcing model catalogs directly from each gateway's live /v1/models endpoint with zero backend.",
+    outcomeHeadline: 'Live /v1/models directory · Zero-backend static site',
+    overview:
+      'Developers experimenting with LLMs frequently waste time checking which API routers offer free starter credits and which models are currently available. Router Watch aggregates them into a clean, bilingual static directory.',
+    architectureNote:
+      'Pure static frontend built with Vite and vanilla JavaScript that fetches and normalizes live /v1/models responses with zero server overhead.',
+    userFocusNote:
+      'Fast scannable gateway cards, instant search/filtering across supported models, and built-in multi-language (i18n) support.',
+    highlights: [
+      'Built a lightweight, zero-backend architecture deployed on Vercel for instant page loads and minimal maintenance.',
+      'Integrated live model catalog discovery from standard OpenAI-compatible /v1/models gateway endpoints.',
+      'Added full i18n localization and clean gateway comparison views for rapid developer evaluation.',
+    ],
+    metrics: [
+      { label: 'Backend Overhead', value: 'Zero (Static)' },
+      { label: 'Model Feed', value: 'Live /v1/models' },
+      { label: 'Deployment', value: 'Live on Vercel' },
+    ],
+    links: {
+      live: 'https://router-watch.vercel.app',
+      source: 'https://github.com/hafizhsul/router-watch',
+    },
+    projectInquiryScope: 'Web Application',
+  },
+  {
+    id: 'intervalfit',
+    title: 'IntervalFit',
+    client: 'Personal Product',
+    year: '2025',
+    category: 'Mobile',
+    sector: 'Fitness & Health',
+    role: 'Flutter Developer',
+    stack: ['Flutter', 'Dart'],
+    image: intervalfitStudioPreview,
+    gallery: [intervalfitStudioPreview],
+    imageAlt: 'IntervalFit workout interval timer staged on dark titanium smartphones over matte obsidian stone',
+    featuredSpan: 'standard',
+    summary:
+      'Quick-setup interval timer designed for high legibility mid-workout, featuring automatic voice countdown cues for completely hands-free training sessions.',
+    outcomeHeadline: 'Hands-free voice countdown · High-legibility timer UI',
+    overview:
+      'During high-intensity workouts, glancing at tiny timer text or tapping screens with sweaty hands breaks rhythm. IntervalFit streamlines setup into seconds and guides athletes audibly through work and rest blocks.',
+    architectureNote:
+      'Built in Flutter and Dart with deterministic interval state transitions and integrated automated voice countdown cues.',
+    userFocusNote:
+      'Oversized high-contrast countdown numerals readable from across a room, paired with minimal single-tap workout presets.',
+    highlights: [
+      'Created rapid work/rest interval configuration so users can start training in seconds without nested menus.',
+      'Implemented automatic voice countdown announcements for eyes-free transitions between exercise rounds.',
+      'Crafted bold, high-contrast workout timer screens optimized for glanceability during movement.',
+    ],
+    metrics: [
+      { label: 'Framework', value: 'Flutter · Dart' },
+      { label: 'Interaction Mode', value: 'Hands-Free Voice' },
+      { label: 'Availability', value: 'Open Source' },
+    ],
+    links: {
+      source: 'https://github.com/hafizhsul/interval-fit',
+    },
+    projectInquiryScope: 'Mobile App Development',
+  },
+  {
+    id: 'inka-eprocurement',
+    title: 'INKA e-Procurement',
+    client: 'PT Industri Kereta Api (Persero)',
+    year: '2023',
+    category: 'Full-stack',
+    sector: 'Enterprise Procurement',
+    role: 'Software Engineer Intern',
+    stack: ['Laravel', 'Symfony', 'e-Procurement'],
+    image: '/assets/hafizh/inka.webp',
+    gallery: ['/assets/hafizh/inka.webp', '/assets/hafizh/inka-2.webp'],
+    imageAlt: 'PT INKA online vendor e-Procurement web platform dashboard',
+    featuredSpan: 'wide',
+    summary:
+      'Enterprise online vendor procurement platform supporting 50+ vendor accounts, feature enhancements, and end-to-end user access resolution at PT INKA (Persero).',
+    outcomeHeadline: '50+ enterprise vendor accounts maintained in production',
+    overview:
+      'During my Software Engineering internship at PT Industri Kereta Api (Persero) in Madiun, I collaborated with the internal IT team to maintain and enhance the Symfony-based e-Procurement portal alongside developing a Laravel dashboard for INKA-CSIRT.',
+    architectureNote:
+      'Maintained production Symfony procurement modules while building structured Laravel administrative article workflows for INKA-CSIRT.',
+    userFocusNote:
+      'Diagnosed and resolved vendor authentication and role-access bottlenecks so external procurement partners could submit bids smoothly.',
+    highlights: [
+      'Enhanced and maintained production features on the INKA e-Procurement website built with Symfony.',
+      'Supported 50+ vendor accounts directly, diagnosing and resolving real-world user access and onboarding issues.',
+      'Developed the INKA-CSIRT website article management dashboard using Laravel in close collaboration with the IT team.',
+    ],
+    metrics: [
+      { label: 'Vendor Accounts', value: '50+ Active' },
+      { label: 'Frameworks', value: 'Symfony · Laravel' },
+      { label: 'Organization', value: 'PT INKA (Persero)' },
+    ],
+    projectInquiryScope: 'Web Application',
+  },
+  {
+    id: 'stuntzilla',
+    title: 'StuntZilla',
+    client: 'Bangkit Academy Capstone',
+    year: '2024',
+    category: 'Mobile',
+    sector: 'Health Tech',
+    role: 'Android Developer (Bangkit Cohort)',
+    stack: ['Kotlin', 'Android'],
+    image: stuntzillaStudioPreview,
+    gallery: [stuntzillaStudioPreview],
+    imageAlt: 'StuntZilla Android child health tracking app staged on dark smartphones in a minimalist studio',
+    featuredSpan: 'wide',
+    summary:
+      'Native Android application built with Kotlin during Bangkit Academy to assist parents and community health workers with early stunting symptom detection.',
+    outcomeHeadline: 'Native Kotlin Android capstone · Bangkit Academy 2024',
+    overview:
+      'Built collaboratively as part of the intensive Bangkit Academy Mobile Development Cohort (MSIB Batch 6), StuntZilla focuses on making child growth screening accessible and easy to understand on everyday Android devices.',
+    architectureNote:
+      'Native Android architecture written in Kotlin with clean screen flows connecting child measurement inputs to clear screening guidance.',
+    userFocusNote:
+      'Approachable, step-by-step mobile guidance tailored for parents and healthcare volunteers to track early stunting indicators.',
+    highlights: [
+      'Developed core native Android screens and user flows in Kotlin during the 6-month Bangkit Academy bootcamp.',
+      'Collaborated across mobile, cloud, and machine learning tracks to deliver an integrated health-screening workflow.',
+      'Focused on clear visual hierarchy and straightforward data entry for non-technical everyday users.',
+    ],
+    metrics: [
+      { label: 'Platform', value: 'Native Android' },
+      { label: 'Language', value: 'Kotlin' },
+      { label: 'Program', value: 'Bangkit Academy' },
+    ],
+    projectInquiryScope: 'Mobile App Development',
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    index: '01',
+    title: 'Technical Support & Field Ops',
+    subtitle: 'Hardware · Networks · End Users',
+    summary:
+      'Hands-on field experience supporting real operations—from field-office workstations and printers in remote construction sites to daily network troubleshooting and IoT device configuration.',
+    capabilities: [
+      'Hardware & software troubleshooting',
+      'Application installation & system configuration',
+      'Remote support & end-user access resolution',
+      'Basic computer networking & field IT readiness',
+    ],
+    focusPrinciple: 'Fast diagnosis paired with structured documentation prevents repeat incidents.',
+  },
+  {
+    index: '02',
+    title: 'Programming Languages',
+    subtitle: 'Web · Mobile · Embedded',
+    summary:
+      'Practical command across backend, frontend, mobile, and hardware-adjacent languages used to ship production software rather than resume buzzwords.',
+    capabilities: [
+      'PHP for enterprise Laravel & Symfony web platforms',
+      'Kotlin & Dart for native Android and cross-platform Flutter apps',
+      'TypeScript & JavaScript for React, Expo, and Vite products',
+      'C++ for IoT hardware integration and device workflows',
+    ],
+    focusPrinciple: 'Choose readable, maintainable code that the next teammate can trust.',
+  },
+  {
+    index: '03',
+    title: 'Frameworks, Tools & Systems',
+    subtitle: 'Full-Stack · IoT · Modern UI',
+    summary:
+      'End-to-end delivery across backend frameworks, modern responsive interfaces, mobile ecosystems, and industrial IoT monitoring dashboards.',
+    capabilities: [
+      'Laravel & Symfony for administrative & e-Procurement systems',
+      'React, Vite, Tailwind CSS & Framer Motion for crisp web UIs',
+      'Android, Flutter & React Native (Expo) for mobile delivery',
+      'Advantech Monitoring tools for hardware-to-software IoT dashboards',
+    ],
+    focusPrinciple: 'Bridge engineering reliability with clean, intuitive interfaces people enjoy using.',
+  },
+];
+
+export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
+  {
+    period: 'Dec 2024 – Jul 2025',
+    role: 'Logistics Staff',
+    company: 'CV Pramita Adhipramana',
+    location: 'Berau, East Kalimantan',
+    points: [
+      'Handled procurement, recording, and distribution of materials for two PT. Marina Bara Lestari construction projects in Segah District, Berau Regency.',
+      'Monitored equipment and material availability alongside field teams and management for timely logistics reporting.',
+      'Provided on-site IT support including troubleshooting field office computers, printers, and daily network issues.',
+    ],
+    tags: ['Logistics', 'IT Support', 'Team Coordination'],
+  },
+  {
+    period: 'May – Sep 2024',
+    role: 'Software Developer Team',
+    company: 'Eforel InnoWorks',
+    location: 'Remote',
+    points: [
+      'Integrated hardware and software systems for an IoT project, including building a monitoring dashboard using Advantech tools.',
+      'Performed troubleshooting and device configuration to develop IoT-based solutions and optimize monitoring reliability.',
+    ],
+    tags: ['IoT', 'Advantech', 'Dashboard'],
+  },
+  {
+    period: 'Feb – Jul 2024',
+    role: 'Mobile Development Cohort',
+    company: 'Bangkit Academy',
+    location: 'Remote',
+    points: [
+      'Completed an intensive bootcamp focused on enhancing native Android development skills with Kotlin.',
+      'Worked in a multidisciplinary team to build StuntZilla, a mobile app for detecting stunting symptoms.',
+    ],
+    tags: ['Android', 'Kotlin', 'Mobile'],
+  },
+  {
+    period: 'Jun 2023 – Jan 2024',
+    role: 'Freelance Fullstack Developer',
+    company: 'Kominfo Ngawi',
+    location: 'East Java, Indonesia',
+    points: [
+      'Developed the Simag website for Kominfo Ngawi using Laravel to streamline administrative task management.',
+      'Built an e-Ticketing system for Kominfo Ngawi using Laravel to manage public events and user data.',
+    ],
+    tags: ['Laravel', 'PHP', 'Web'],
+  },
+  {
+    period: 'Jun – Nov 2023',
+    role: 'Software Engineer Intern',
+    company: 'PT Industri Kereta Api (Persero)',
+    location: 'Madiun, East Java',
+    points: [
+      'Developed the INKA-CSIRT website dashboard for article management using Laravel.',
+      'Enhanced and maintained features on the INKA e-Procurement website using Symfony, supporting 50+ vendor accounts and resolving user access issues.',
+    ],
+    tags: ['Laravel', 'Symfony', 'e-Procurement'],
+  },
+];

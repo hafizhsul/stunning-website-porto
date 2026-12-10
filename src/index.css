@@ -1,256 +1,171 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-@custom-variant dark (&:is(.dark *));
-
-/* Custom fonts loaded via index.html (Google Fonts). */
 @theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas,
-    monospace;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Marquee animation, speed controlled by --duration (fallback 30s). */
-  --animate-marquee: marquee var(--duration, 30s) linear infinite;
-  --animate-marquee-reverse: marquee-reverse var(--duration, 30s) linear infinite;
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  @keyframes marquee-reverse {
-    from {
-      transform: translateX(-50%);
-    }
-    to {
-      transform: translateX(0);
-    }
-  }
-}
-
-/* shadcn-style semantic tokens -> runtime CSS variables (switched by .dark). */
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
-
-:root {
-  --radius: 0.625rem;
-  --background: oklch(0.985 0.002 250);
-  --foreground: oklch(0.21 0.018 258);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.018 258);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.018 258);
-  --primary: oklch(0.5 0.134 225.732);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0.006 258);
-  --secondary-foreground: oklch(0.25 0.02 258);
-  --muted: oklch(0.955 0.006 258);
-  --muted-foreground: oklch(0.49 0.014 258);
-  --accent: oklch(0.945 0.008 258);
-  --accent-foreground: oklch(0.25 0.02 258);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.905 0.006 258);
-  --input: oklch(0.905 0.006 258);
-  --ring: oklch(0.588 0.158 241.966);
-  --chart-1: oklch(0.588 0.158 241.966);
-  --chart-2: oklch(0.685 0.169 237.323);
-  --chart-3: oklch(0.746 0.16 232.661);
-  --chart-4: oklch(0.828 0.111 230.318);
-  --chart-5: oklch(0.5 0.134 225.732);
-  --sidebar: oklch(0.98 0.003 250);
-  --sidebar-foreground: oklch(0.21 0.018 258);
-  --sidebar-primary: oklch(0.5 0.134 225.732);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.945 0.008 258);
-  --sidebar-accent-foreground: oklch(0.25 0.02 258);
-  --sidebar-border: oklch(0.905 0.006 258);
-  --sidebar-ring: oklch(0.588 0.158 241.966);
-}
-
-.dark {
-  --background: #0b0d13;
-  --foreground: oklch(0.95 0.004 252);
-  --card: oklch(0.205 0.016 260);
-  --card-foreground: oklch(0.95 0.004 252);
-  --popover: oklch(0.205 0.016 260);
-  --popover-foreground: oklch(0.95 0.004 252);
-  --primary: oklch(0.746 0.16 232.661);
-  --primary-foreground: oklch(0.15 0.02 230);
-  --secondary: oklch(0.27 0.016 260);
-  --secondary-foreground: oklch(0.95 0.004 252);
-  --muted: oklch(0.27 0.016 260);
-  --muted-foreground: oklch(0.68 0.012 258);
-  --accent: oklch(0.27 0.016 260);
-  --accent-foreground: oklch(0.95 0.004 252);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.746 0.16 232.661);
-  --chart-1: oklch(0.588 0.158 241.966);
-  --chart-2: oklch(0.685 0.169 237.323);
-  --chart-3: oklch(0.746 0.16 232.661);
-  --chart-4: oklch(0.828 0.111 230.318);
-  --chart-5: oklch(0.5 0.134 225.732);
-  --sidebar: oklch(0.205 0.016 260);
-  --sidebar-foreground: oklch(0.95 0.004 252);
-  --sidebar-primary: oklch(0.746 0.16 232.661);
-  --sidebar-primary-foreground: oklch(0.15 0.02 230);
-  --sidebar-accent: oklch(0.27 0.016 260);
-  --sidebar-accent-foreground: oklch(0.95 0.004 252);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.746 0.16 232.661);
+  --color-obsidian: #07070a;
+  --color-surface: #111115;
+  --color-elevated: #17171d;
+  --color-vermilion: #ff551a;
+  --color-vermilion-soft: #ff7340;
 }
 
 @layer base {
-  * {
-    border-color: var(--border);
-    outline-color: var(--ring);
-    @supports (color: color-mix(in lab, red, red)) {
-      outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
-    }
-  }
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-  }
-  button:not([disabled]), [role="button"]:not([disabled]) {
-    cursor: pointer;
-  }
-  /* Visible keyboard focus for links and raw buttons (shadcn Button has its own ring). */
-  a:not([data-slot="button"]):focus-visible,
-  button:not([data-slot="button"]):focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
   html {
+    background-color: #07070a;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
-  /* All endless loops pause under reduced motion. */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    .animate-marquee,
-    .animate-marquee-reverse,
-    .animate-caret,
-    .animate-ping,
-    .shine-card:hover::before {
-      animation: none;
-    }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
   }
-  section[id] {
-    scroll-margin-top: 5.5rem;
+
+  body {
+    overflow-x: hidden;
   }
-  ::selection {
-    background: var(--primary);
-    @supports (color: color-mix(in lab, red, red)) {
-      background: color-mix(in oklch, var(--primary) 22%, transparent);
-    }
+
+  /* Optical compensation for dark surfaces */
+  p {
+    letter-spacing: 0.008em;
   }
 }
 
-/* Shine border on hover (dillionverma ShineBorder pattern) */
-@property --shine-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-.shine-card {
-  position: relative;
-}
-.shine-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--shine-angle),
-    transparent 25%,
-    var(--primary) 50%,
-    transparent 75%
+/* === Liquid Glass Optical Material System === */
+
+/* Floating Capsule Navigation Bar (high clarity + luminous curved specular rim) */
+.liquid-glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(28, 28, 36, 0.44) 44%,
+    rgba(12, 12, 17, 0.62) 100%
   );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
+  backdrop-filter: blur(34px) saturate(220%) brightness(1.08);
+  -webkit-backdrop-filter: blur(34px) saturate(220%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0.75px rgba(255, 255, 255, 0.1),
+    inset 1px 0 1px rgba(255, 255, 255, 0.08),
+    inset -1px 0 1px rgba(255, 255, 255, 0.08),
+    0 20px 50px -14px rgba(0, 0, 0, 0.72);
 }
-.shine-card:hover::before {
-  opacity: 1;
-  animation: shine-rotate 5s linear infinite;
+
+/* Primary Liquid Glass Cards & Panels */
+.liquid-glass {
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(24, 24, 32, 0.46) 36%,
+    rgba(11, 11, 16, 0.66) 100%
+  );
+  backdrop-filter: blur(28px) saturate(195%) brightness(1.05);
+  -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0.75px rgba(255, 255, 255, 0.06),
+    0 24px 58px -24px rgba(0, 0, 0, 0.82);
 }
-@keyframes shine-rotate {
-  to {
-    --shine-angle: 360deg;
+
+/* Recessed Glass Control Tracks (segmented tabs, toolbar containers, icon pills) */
+.liquid-glass-subtle {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(16, 16, 23, 0.54) 100%
+  );
+  backdrop-filter: blur(20px) saturate(175%) brightness(1.04);
+  -webkit-backdrop-filter: blur(20px) saturate(175%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0.5px rgba(0, 0, 0, 0.28);
+}
+
+/* Sliding Optical Lens Indicator inside Tabs & Nav */
+.liquid-glass-lens {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.08),
+    0 6px 16px -4px rgba(0, 0, 0, 0.48);
+}
+
+/* High-Legibility Liquid Glass Overlays (Modals, Drawers, Palette, Mobile Menu) */
+.liquid-glass-modal {
+  background: linear-gradient(
+    160deg,
+    rgba(34, 34, 44, 0.78) 0%,
+    rgba(13, 13, 18, 0.88) 100%
+  );
+  backdrop-filter: blur(40px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(40px) saturate(210%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.07),
+    0 32px 96px -20px rgba(0, 0, 0, 0.88);
+}
+
+/* Edge-faded Marquee Mask */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Clean Scrollbar Hiding for Touch Filter Pills */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-/* Code caret blink (hero developer.ts card) */
-@keyframes caret {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-.animate-caret {
-  animation: caret 1s step-end infinite;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
 }
 
-/* Background variants (research: 21st.dev backgrounds) */
-.site-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 35%, transparent 82%);
-  mask-image: radial-gradient(ellipse at 50% 0%, black 35%, transparent 82%);
-}
-/* B — dot pattern (oversized so parallax transform never reveals the edge) */
-.bg-b {
-  position: absolute;
-  inset: -35%;
-  background-image: radial-gradient(color-mix(in oklab, var(--border) 75%, transparent) 1px, transparent 1px);
-  background-size: 24px 24px;
-  will-change: transform;
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
+.surface-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
