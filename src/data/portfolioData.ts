@@ -129,9 +129,9 @@ export const HERO_DISCIPLINES: DisciplineItem[] = [
 
 export const IMPACT_METRICS: ImpactMetric[] = [
   {
-    value: '5',
+    value: '6',
     label: 'Featured products shipped',
-    context: 'Mobile apps, AI gateway directory, and enterprise procurement web',
+    context: 'AI agent tooling, mobile apps, API directory, and enterprise procurement web',
   },
   {
     value: '50+',
@@ -151,6 +151,44 @@ export const IMPACT_METRICS: ImpactMetric[] = [
 ];
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'rea-video-skill',
+    title: 'ReaVideo Skills',
+    client: 'Open Source Tool',
+    year: '2026',
+    category: 'Full-stack',
+    sector: 'AI Developer Tools',
+    role: 'Full-Stack Engineer',
+    stack: ['React', 'TypeScript', 'Express', 'Gemini API'],
+    image: '/assets/hafizh/rea-video-skill.webp',
+    gallery: ['/assets/hafizh/rea-video-skill.webp', '/assets/hafizh/rea-video-skill-2.webp'],
+    imageAlt: 'ReaVideo Skills web application showing short video upload dropzone and VIDEO.md shot-by-shot deconstructor',
+    featuredSpan: 'wide',
+    summary:
+      'Turn rea-video shot-by-shot VIDEO.md analyses into installable AI agent skills (SKILL.md + ZIP packs) for automated Remotion and HyperFrames video generation workflows.',
+    outcomeHeadline: 'Video-to-SKILL.md compiler · Live on Vercel',
+    overview:
+      'Recreating reference motion-graphics videos with coding agents requires structured shot timing, palette tokens, audio stem cues, and transition specs. ReaVideo Skills analyzes short clips via Gemini API and compiles layered VIDEO.md breakdowns into ready-to-install agent skill bundles.',
+    architectureNote:
+      'React + TypeScript SPA paired with Express and Vercel serverless handlers (/api/analyze-video, /api/try-skill) using @google/genai, deterministic VIDEO.md parsers, and pure-TS ZIP archive generation.',
+    userFocusNote:
+      'Four-stage workflow across Upload, VIDEO.md Deconstructor, Skill Builder, and Try Agent, complete with sample presets, stem timeline inspection, and one-click skill pack export.',
+    highlights: [
+      'Built shot-by-shot VIDEO.md decomposition and editing views covering production mix, color palette tokens, BPM/key audio stems, and captions.srt.',
+      'Implemented a deterministic skill pack compiler outputting SKILL.md, layered markdown blueprints, and downloadable ZIP bundles for Antigravity, Claude Code, Codex, and Cursor.',
+      'Deployed full-stack Express and Vercel serverless API routes (/api/analyze-video, /api/try-skill) backed by Gemini API.',
+    ],
+    metrics: [
+      { label: 'Target Engines', value: 'Remotion · HyperFrames' },
+      { label: 'Core Stack', value: 'React · TS · Gemini API' },
+      { label: 'Deployment', value: 'Live on Vercel' },
+    ],
+    links: {
+      live: 'https://rea-video-skill.vercel.app',
+      source: 'https://github.com/hafizhsul/rea-video-skill',
+    },
+    projectInquiryScope: 'Web Application',
+  },
   {
     id: 'saku',
     title: 'Saku',

@@ -75,7 +75,7 @@ export function CommandPalette({
         id: 'sec-work',
         group: 'Sections',
         label: 'Selected Work',
-        meta: 'Saku, Router Watch, IntervalFit, StuntZilla, INKA',
+        meta: 'ReaVideo Skills, Saku, Router Watch, IntervalFit, StuntZilla, INKA',
         icon: 'arrow',
         onSelect: () => {
           onClose();
