@@ -41,13 +41,11 @@ function ProjectImage({ study }: { study: CaseStudy }) {
 function GlassProjectCard({
   study,
   index,
-  spanClass,
   prefersReducedMotion,
   onOpenCaseStudy,
 }: {
   study: CaseStudy;
   index: number;
-  spanClass: string;
   prefersReducedMotion: boolean | null;
   onOpenCaseStudy: (study: CaseStudy) => void;
 }) {
@@ -72,7 +70,7 @@ function GlassProjectCard({
       }}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-      className={`${spanClass} group relative overflow-hidden rounded-3xl liquid-glass hover:border-white/[0.26] transition-[border-color,box-shadow] duration-200`}
+      className="group relative overflow-hidden rounded-3xl liquid-glass hover:border-white/[0.26] transition-[border-color,box-shadow] duration-200"
     >
       {/* Top Specular Glass Rim Catch-Light */}
       <div
@@ -140,18 +138,6 @@ export function SelectedWorksSection({
       ? CASE_STUDIES
       : CASE_STUDIES.filter((study) => study.category === activeCategory);
 
-  // Balanced responsive spans across phone (1-col), tablet (2-col), and desktop (asymmetric bento)
-  const getSpanClass = (index: number, total: number) => {
-    if (total === 1) return 'md:col-span-12';
-    if (total === 2) return 'md:col-span-6';
-    if (total === 3) return index === 0 ? 'md:col-span-12' : 'md:col-span-6';
-    if (index === 0) return 'md:col-span-6 lg:col-span-7';
-    if (index === 1) return 'md:col-span-6 lg:col-span-5';
-    if (index === 2) return 'md:col-span-6 lg:col-span-5';
-    if (index === 3) return 'md:col-span-6 lg:col-span-7';
-    return 'md:col-span-12';
-  };
-
   return (
     <section
       id="work"
@@ -198,7 +184,7 @@ export function SelectedWorksSection({
         </div>
       </div>
 
-      {/* Smooth Cross-Faded Category Grid (eliminates FLIP stretch when switching back to All Work) */}
+      {/* Uniform Two-Column Card Grid across all categories */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeCategory}
@@ -206,14 +192,13 @@ export function SelectedWorksSection({
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"
         >
           {filteredStudies.map((study, idx) => (
             <GlassProjectCard
               key={study.id}
               study={study}
               index={idx}
-              spanClass={getSpanClass(idx, filteredStudies.length)}
               prefersReducedMotion={prefersReducedMotion}
               onOpenCaseStudy={onOpenCaseStudy}
             />
