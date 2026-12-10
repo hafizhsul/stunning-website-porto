@@ -234,27 +234,27 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'Frontend',
     sector: 'Developer Tools',
     role: 'Frontend Engineer',
-    stack: ['JavaScript', 'Vite', 'i18n'],
+    stack: ['JavaScript', 'Vite', 'API Directory'],
     image: '/assets/hafizh/router-watch.webp',
     gallery: ['/assets/hafizh/router-watch.webp', '/assets/hafizh/router-watch-2.webp'],
-    imageAlt: 'Router Watch static directory interface showing AI API gateways with free signup credits',
+    imageAlt: 'Router Watch dark UI showing Free Credit For Every AI Gateway hero, Verified Pool chart, Credit Estimator, and Gateway Board',
     featuredSpan: 'standard',
     summary:
-      "A fast static directory of AI API gateways offering free signup credits, sourcing model catalogs directly from each gateway's live /v1/models endpoint with zero backend.",
-    outcomeHeadline: 'Live /v1/models directory · Zero-backend static site',
+      'Directory and audit board tracking 80+ AI API gateways offering free signup credits, with a Verified Pool tracker, Credit Estimator, and live /v1/models catalog comparison.',
+    outcomeHeadline: '80+ tracked AI gateways · Credit Estimator & Audit Table',
     overview:
-      'Developers experimenting with LLMs frequently waste time checking which API routers offer free starter credits and which models are currently available. Router Watch aggregates them into a clean, bilingual static directory.',
+      'Developers experimenting with LLMs frequently waste time checking which API routers offer real starter credits, login requirements, and supported models. Router Watch aggregates 80+ AI gateways into a dark, scannable audit board with verified credit pools.',
     architectureNote:
-      'Pure static frontend built with Vite and vanilla JavaScript that fetches and normalizes live /v1/models responses with zero server overhead.',
+      'Zero-backend static web application built with Vite and JavaScript that normalizes gateway credit rules, audit statuses, and live /v1/models endpoints.',
     userFocusNote:
-      'Fast scannable gateway cards, instant search/filtering across supported models, and built-in multi-language (i18n) support.',
+      'Interactive Credit Estimator, Verified Pool breakdown, keyboard-first search (/), Cards vs Audit Table view switch, and side-by-side gateway comparison.',
     highlights: [
-      'Built a lightweight, zero-backend architecture deployed on Vercel for instant page loads and minimal maintenance.',
-      'Integrated live model catalog discovery from standard OpenAI-compatible /v1/models gateway endpoints.',
-      'Added full i18n localization and clean gateway comparison views for rapid developer evaluation.',
+      'Built an interactive hero dashboard featuring Top Verified routers, a Verified Pool chart, and a live Credit Estimator across model families.',
+      'Designed the Gateway Board with Cards and Audit Table views, login-rule chips, model-family filters, and side-by-side gateway comparison.',
+      'Integrated live /v1/models discovery and tracked 80+ AI gateways on a zero-backend static deployment on Vercel.',
     ],
     metrics: [
-      { label: 'Backend Overhead', value: 'Zero (Static)' },
+      { label: 'Tracked Gateways', value: '80+ AI Routers' },
       { label: 'Model Feed', value: 'Live /v1/models' },
       { label: 'Deployment', value: 'Live on Vercel' },
     ],
