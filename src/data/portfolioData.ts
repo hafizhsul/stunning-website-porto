@@ -1,6 +1,6 @@
-import sakuStudioPreview from '../assets/images/saku_studio_preview_1796850219557.jpg';
-import intervalfitStudioPreview from '../assets/images/intervalfit_studio_preview_1796850217218.jpg';
-import stuntzillaStudioPreview from '../assets/images/stuntzilla_studio_preview_1796850217979.jpg';
+import sakuFloatingPreview from '../assets/images/saku_floating_ui_1796910050181.jpg';
+import intervalfitFloatingPreview from '../assets/images/intervalfit_floating_ui_1796910034967.jpg';
+import stuntzillaFloatingPreview from '../assets/images/stuntzilla_floating_ui_1796910040712.jpg';
 
 export type ProjectCategory = 'All Work' | 'Mobile' | 'Frontend' | 'Full-stack';
 
@@ -160,9 +160,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Personal Finance',
     role: 'Mobile Engineer & UI Designer',
     stack: ['React Native', 'Expo', 'TypeScript'],
-    image: sakuStudioPreview,
-    gallery: [sakuStudioPreview],
-    imageAlt: 'Saku personal finance tracker staged on matte-black smartphones over dark obsidian slate',
+    image: sakuFloatingPreview,
+    gallery: [sakuFloatingPreview],
+    imageAlt: 'Saku personal finance app showcased across four floating frameless UI screens on an emerald gradient',
     featuredSpan: 'wide',
     summary:
       'Calm personal finance tracker for recording income & expenses, monthly budgets, and automatic recurring transactions—built offline-first so data stays private on device.',
@@ -235,9 +235,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Fitness & Health',
     role: 'Flutter Developer',
     stack: ['Flutter', 'Dart'],
-    image: intervalfitStudioPreview,
-    gallery: [intervalfitStudioPreview],
-    imageAlt: 'IntervalFit workout interval timer staged on dark titanium smartphones over matte obsidian stone',
+    image: intervalfitFloatingPreview,
+    gallery: [intervalfitFloatingPreview],
+    imageAlt: 'IntervalFit workout timer app showcased across four floating frameless UI screens on a vermilion gradient',
     featuredSpan: 'standard',
     summary:
       'Quick-setup interval timer designed for high legibility mid-workout, featuring automatic voice countdown cues for completely hands-free training sessions.',
@@ -306,9 +306,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Health Tech',
     role: 'Android Developer (Bangkit Cohort)',
     stack: ['Kotlin', 'Android'],
-    image: stuntzillaStudioPreview,
-    gallery: [stuntzillaStudioPreview],
-    imageAlt: 'StuntZilla Android child health tracking app staged on dark smartphones in a minimalist studio',
+    image: stuntzillaFloatingPreview,
+    gallery: [stuntzillaFloatingPreview],
+    imageAlt: 'StuntZilla Android health app showcased across four floating frameless UI screens on a sky-blue gradient',
     featuredSpan: 'wide',
     summary:
       'Native Android application built with Kotlin during Bangkit Academy to assist parents and community health workers with early stunting symptom detection.',
