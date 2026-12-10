@@ -11,6 +11,7 @@ import { ContactDrawer } from './components/ContactDrawer';
 import { CommandPalette } from './components/CommandPalette';
 import { ResumeModal } from './components/ResumeModal';
 import { Toast } from './components/Toast';
+import { copyToClipboard } from './utils/clipboard';
 import {
   PROFILE,
   type CaseStudy,
@@ -127,12 +128,12 @@ export default function App() {
   }, []);
 
   const handleCopyEmail = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-    } catch {
-      // Fallback if clipboard permissions are restricted inside sandboxed iframe
-    }
-    showToast(`Copied ${PROFILE.email}`);
+    const copied = await copyToClipboard(PROFILE.email);
+    showToast(
+      copied
+        ? `Copied ${PROFILE.email}`
+        : `Could not copy automatically. Email: ${PROFILE.email}`
+    );
   }, [showToast]);
 
   const handleNavigateSection = useCallback((sectionId: string) => {

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check, Copy, ExternalLink, Mail, MessageCircle, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { copyToClipboard } from '../utils/clipboard';
 
 interface ContactDrawerProps {
   isOpen: boolean;
@@ -101,12 +102,12 @@ export function ContactDrawer({
   };
 
   const handleCopyDraft = async () => {
-    try {
-      await navigator.clipboard.writeText(formattedMessage);
-    } catch {
-      // Fallback when clipboard permissions are restricted
-    }
-    onNotify?.('Copied inquiry message');
+    const copied = await copyToClipboard(formattedMessage);
+    onNotify?.(
+      copied
+        ? 'Copied inquiry message'
+        : 'Could not copy automatically. Please copy from the preview.'
+    );
   };
 
   const handleReset = () => {
