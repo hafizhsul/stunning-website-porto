@@ -79,7 +79,7 @@ export function CommandPalette({
         id: 'sec-work',
         group: 'Sections',
         label: 'Selected Work',
-        meta: 'ReaVideo Skills, Saku, Router Watch, Kinetik, Solis Smoothies, IntervalFit, StuntZilla, INKA',
+        meta: 'ReaVideo Skills, Netxora, Saku, Router Watch, Kinetik, Solis Smoothies, IntervalFit, StuntZilla, INKA',
         icon: 'arrow',
         onSelect: () => {
           onClose();

@@ -162,6 +162,48 @@ export const CASE_STUDIES: CaseStudy[] = [
     projectInquiryScope: 'Web Application',
   },
   {
+    id: 'netxora',
+    title: 'Netxora',
+    client: 'Personal Product',
+    year: '2026',
+    category: 'Full-stack',
+    sector: 'IT Ops & IoT Telemetry',
+    role: 'Full-Stack Engineer',
+    stack: ['React', 'TypeScript', 'Express SSE'],
+    image: '/assets/hafizh/netxora.webp',
+    gallery: [
+      '/assets/hafizh/netxora.webp',
+      '/assets/hafizh/netxora-2.webp',
+      '/assets/hafizh/netxora-3.webp',
+    ],
+    imageAlt:
+      'Netxora field IT and industrial IoT telemetry dashboard showing live node latency chart, site status summary, and active incident rail',
+    featuredSpan: 'wide',
+    summary:
+      'Field IT operations, network uptime, and industrial IoT telemetry console tracking 8 nodes across 3 remote sites with live Express SSE streaming, fault injection, and CSV/JSON exports.',
+    outcomeHeadline: 'Express SSE stream · Live fault injection & ID/EN UI',
+    overview:
+      'Designed for field engineers and network operators monitoring remote site infrastructure (Advantech UNO IoT gateways, MikroTik core routers, PoE switches, field printers, and environmental sensors). Combines real-time telemetry charts, threshold alerting, and preventive maintenance workflows in a light high-visibility console.',
+    architectureNote:
+      'React 19 + TypeScript frontend paired with an Express Server-Sent Events backend (/api/health, /api/telemetry/stream) and deterministic telemetry simulator with automatic client fallback and unit tests (telemetrySimulator.test.ts).',
+    userFocusNote:
+      'Bilingual ID/EN switcher, slide-over Device Inspector Drawer with live fault injection (latency spike, disconnect, reboot, restore), filterable incident triage (acknowledge/notes/resolve), and CSV/JSON diagnostic export.',
+    highlights: [
+      'Built real-time multi-node latency and packet-loss telemetry streaming over Express SSE across 3 sites (Head Office, Segah Field Camp, IoT Pump Station) with 1x/2x/5x playback.',
+      'Engineered slide-over Device Inspector Drawer supporting live sparklines and interactive fault injection to trigger and verify threshold alerts (>120ms ping, >5% packet loss).',
+      'Implemented bilingual ID/EN UI, incident triage workflows (acknowledge, field notes, resolve), maintenance checklist calendar, and CSV/JSON fleet diagnostic exports.',
+    ],
+    metrics: [
+      { label: 'Fleet Coverage', value: '8 Nodes · 3 Sites' },
+      { label: 'Transport', value: 'Express SSE Stream' },
+      { label: 'Core Stack', value: 'React · TS · Express' },
+    ],
+    links: {
+      source: 'https://github.com/hafizhsul/netxora',
+    },
+    projectInquiryScope: 'Web Application',
+  },
+  {
     id: 'saku',
     title: 'Saku',
     client: 'Personal Product',
