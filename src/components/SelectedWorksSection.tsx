@@ -167,7 +167,7 @@ export function SelectedWorksSection({
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="no-scrollbar inline-flex items-center gap-1 rounded-full liquid-glass-subtle p-1 self-start md:self-auto overflow-x-auto max-w-full"
+          className="no-scrollbar inline-flex items-center gap-1 rounded-xl liquid-glass-subtle p-1 self-start md:self-auto overflow-x-auto max-w-full"
         >
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -178,7 +178,7 @@ export function SelectedWorksSection({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onSelectCategory(category)}
-                className={`relative inline-flex min-h-11 items-center rounded-full px-3.5 sm:px-4 py-2 text-xs md:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
+                className={`relative inline-flex min-h-11 items-center rounded-lg px-3.5 sm:px-4 py-2 text-xs md:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                   isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -186,7 +186,7 @@ export function SelectedWorksSection({
                   <motion.span
                     layoutId="work-filter-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full liquid-glass-lens"
+                    className="absolute inset-0 rounded-lg liquid-glass-lens"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
@@ -217,7 +217,7 @@ export function SelectedWorksSection({
               <button
                 type="button"
                 onClick={() => onSelectCategory('All Work')}
-                className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#FF551A] px-5 text-sm font-semibold text-[#09090B] hover:bg-[#FF6730] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#FF551A] px-5 text-sm font-semibold text-[#09090B] hover:bg-[#FF6730] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Show all projects
               </button>
@@ -242,7 +242,7 @@ export function SelectedWorksSection({
           href={PROFILE.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 items-center gap-2 rounded-full liquid-glass-subtle px-5 text-xs font-medium text-zinc-200 hover:border-white/28 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+          className="inline-flex h-11 items-center gap-2 rounded-xl liquid-glass-subtle px-5 text-xs font-medium text-zinc-200 hover:border-white/28 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
         >
           <span>More on GitHub</span>
           <ArrowUpRight className="h-3.5 w-3.5 text-[#FF7340]" aria-hidden="true" />

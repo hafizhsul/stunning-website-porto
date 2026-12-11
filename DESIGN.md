@@ -8,22 +8,34 @@ Dial: ENERGY 3 / RHYTHM 2 / MOTION 2.
 
 - **ENERGY 3**: Hero stage molten-amber (`#F56504` -> `#F1010E`) dengan portrait cutout sebagai focal point utama di atas kanvas obsidian gelap (`#07070A`).
 - **RHYTHM 2**: Grid proyek seragam 2 kolom (`SelectedWorksSection`), diselingi editorial 2-kolom (`AboutSection`), marquee teknologi + daftar pengalaman expandable (`ProcessAndProofSection`), dan closing card (`FooterSection`).
-- **MOTION 2**: Scroll-linked parallax hero, scroll-reactive specular glint, magnetic CTA, dan transition reveal yang menghormati `prefers-reduced-motion` (`MotionConfig reducedMotion="user"`).
+- **MOTION 2**: Scroll-linked parallax hero, scroll-reactive specular glint (`ScrollGlassGlint`), marquee teknologi, magnetic CTA (`MagneticButton`), dan transition reveal yang menghormati `prefers-reduced-motion` (`MotionConfig reducedMotion="user"`).
 
-## Palette
+## Palette & Single-Theme Rationale (`R-21`)
 
+- Single dark theme enforced (`<html class="dark">`, `#07070A`): seluruh komposisi visual dibangun menyatu dengan latar gelap studio portrait dan aksen `#FF551A` + efek refraksi kaca (`liquid-glass-*`), sehingga memaksa light toggle justru merusak keterbacaan portrait cutout dan kontras kartu kaca.
 - Core: `#07070A` (obsidian), `#111115` (surface), `#17171D` (elevated).
 - Single accent: `#FF551A` (vermilion) untuk penanda section, indeks numerik, dan CTA utama.
 - Teks & kontras AA (`>= 4.5:1`):
   - Teks utama `#FFFFFF` / `#F4F4F5` dan sekunder `#D4D4D8` / `#A1A1AA` (`zinc-400`, 7.16-7.85:1 di permukaan gelap; hindari `zinc-500` untuk teks normal).
   - Di atas aksen `#FF551A`, gunakan tinta gelap `#09090B` (6.22:1) agar memenuhi WCAG AA teks normal.
-  - Area teks kecil di hero menggunakan scrim `#140504` (>= 45% pada mid-stage) agar kontras teks putih >= 7.5:1.
+  - Di hero stage, gradien molten-amber dibiarkan terang (`from-black/18 via-transparent to-[#140504]/90`) sesuai pilihan pemilik brand agar karakter warna studio tetap utuh.
 
-## Typography
+## Radius Hierarchy (`R-11`)
 
-- Display headings (`h1`-`h4`): `Plus Jakarta Sans` untuk karakter tegas dan modern.
-- Body & UI controls: `Geist` untuk keterbacaan antarmuka teknis.
-- Technical metadata (tahun, indeks, shortcut keyboard): `Geist Mono` (`tabular-nums`).
+- `24px` (`rounded-3xl`): Kartu proyek, accordion pengalaman, closing card, serta modal/drawer shell.
+- `16px` (`rounded-2xl`): Frame preview media, panel catatan, dan kartu command palette.
+- `12px` (`rounded-xl`): Track kontrol tab/filter, tombol aksi sekunder (`View CV`, `Save PDF`, `Download .txt`, `Live demo`, `Source code`, `Copy email`, `More on GitHub`), role index links, serta toast.
+- `8px` (`rounded-lg`): Lensa aktif di dalam tablist, tombol tab individu, label tag stack, dan tombol `"Expand"`.
+- `9999px` (`rounded-full`): Khusus kapsul `Navbar` mengambang, kapsul CTA primer (`Get in touch`, WhatsApp handoff), tombol ikon bulat (`44x44px`), dan indikator bullet/dot.
+
+## Rationale Behind Visual Choices
+
+- Font pairing (`Plus Jakarta Sans` + `Geist` + `Geist Mono`): memisahkan judul editorial tegas, teks UI bersih, dan angka/shortcut teknis yang mudah dipindai (`tabular-nums`).
+- Organizations strip `"Teams & Programs I've Worked With"` di bawah hero dipertahankan sesuai pilihan pemilik brand sebagai ringkasan cepat tim/program yang pernah diikuti.
+- Typography:
+  - Display headings (`h1`-`h4`): `Plus Jakarta Sans` untuk karakter tegas dan modern.
+  - Body & UI controls: `Geist` untuk keterbacaan antarmuka teknis.
+  - Technical metadata (tahun, indeks, shortcut keyboard): `Geist Mono` (`tabular-nums`).
 
 ## Assets & Honesty
 

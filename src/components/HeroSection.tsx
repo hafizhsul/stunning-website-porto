@@ -11,12 +11,10 @@ import {
   HERO_DISCIPLINES,
   PROFILE,
   type DisciplineItem,
-  type ProjectCategory,
 } from '../data/portfolioData';
 
 interface HeroSectionProps {
   onSelectDiscipline: (discipline: DisciplineItem) => void;
-  onFilterWork?: (category: ProjectCategory) => void;
 }
 
 export function HeroSection({ onSelectDiscipline }: HeroSectionProps) {

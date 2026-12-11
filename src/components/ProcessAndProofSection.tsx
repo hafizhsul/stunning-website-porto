@@ -73,12 +73,8 @@ export function ProcessAndProofSection() {
           {EXPERIENCE_TIMELINE.map((exp, idx) => {
             const isExpanded = expandedIndex === idx;
             return (
-              <motion.article
+              <article
                 key={`${exp.company}-${exp.period}`}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.38, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
                 className={`transition-colors duration-150 ${
                   isExpanded ? 'bg-white/[0.035]' : 'hover:bg-white/[0.025]'
                 }`}
@@ -142,7 +138,7 @@ export function ProcessAndProofSection() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.article>
+              </article>
             );
           })}
         </div>

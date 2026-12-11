@@ -3,10 +3,11 @@
 - **Project**: `/home/ideees/Projects/web/porto-improvement` (`Hafizh Sulthan Bachtiyar - Software Engineer`)
 - **Date**: 2026-12-11
 - **Baseline Audit**: [audit-002-2026-12-11.md](file:///home/ideees/Projects/web/porto-improvement/anti-slop/audit-002-2026-12-11.md)
-- **Approved Scope**: Findings **1, 2, 4, 5, 6, 7, 8** (`1 - 8 kecuali 3`)
-- **Explicitly Deferred / Untouched**:
+- **Approved Scope**: Findings **1, 2, 4, 5, 6, 7, 8** (`1 - 8 kecuali 3`) + **17 (label/visibility), 18, 19, 20** (`lanjut low dulu`)
+- **Explicitly Deferred / Reverted / Untouched**:
   - Finding **3** (`HeroSection.tsx`: `"Great software should feel effortless."` — left untouched per user instruction).
-  - Findings **9–20** (MEDIUM & LOW findings — deferred outside approved scope).
+  - `"Teams & Programs I've Worked With"` strip in `HeroSection.tsx` (Finding **17** visual part preserved per user instruction).
+  - Findings **9–16** (MEDIUM findings — including Findings **15** and **16**, reverted back to original shadow/motion behavior per user instruction `kemalikan 15 16`).
 
 ---
 
@@ -58,16 +59,27 @@
 ### 7. [Finding 8 — R-37] Design Contract
 - Created [DESIGN.md](file:///home/ideees/Projects/web/porto-improvement/DESIGN.md) declaring `Dial: ENERGY 3 / RHYTHM 2 / MOTION 2`, color palette, typography, honest product-screenshot policy, and accessibility rules.
 
+### 8. [Finding 17 — R-05 / C-3] Align Navigation Labels (Teams Strip Preserved)
+- Kept the `"Teams & Programs I've Worked With"` organizations strip in [HeroSection.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/HeroSection.tsx) unchanged per user request.
+- Updated [CommandPalette.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/CommandPalette.tsx) entry `#sec-experience` from `"Career & Skills"` to `"Experience"` (`"Work history at PT INKA, Bangkit, Eforel, Kominfo, CV Pramita"`) matching `#experience`.
+- Removed `initial={{ opacity: 0 }}` / `whileInView` reveal traps on [ProcessAndProofSection.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/ProcessAndProofSection.tsx) experience rows and updated `viewport={{ once: true, amount: 'some' }}` in [AboutSection.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/AboutSection.tsx) and [FooterSection.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/FooterSection.tsx) so anchor jumps never leave rows invisible.
+
+### 9. [Finding 18 — R-11] Radius Hierarchy
+- Established an intentional radius hierarchy documented in [DESIGN.md](file:///home/ideees/Projects/web/porto-improvement/DESIGN.md) (`rounded-3xl` cards/modals, `rounded-2xl` media/panels, `rounded-xl` filter tracks/secondary buttons/toast, `rounded-lg` active tab lenses/tags, and `rounded-full` reserved strictly for the floating `Navbar` capsule, primary capsule CTAs, `44×44px` circular icon buttons, and bullet dots) across [AboutSection.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/AboutSection.tsx), [SelectedWorksSection.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/SelectedWorksSection.tsx), [FooterSection.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/FooterSection.tsx), [CaseStudyModal.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/CaseStudyModal.tsx), [ResumeModal.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/ResumeModal.tsx), [ContactDrawer.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/ContactDrawer.tsx), and [Toast.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/Toast.tsx).
+
+### 10. [Finding 19 — R-21] Single-Theme Dark Mode Rationale
+- Documented why `<html class="dark">` obsidian mode (`#07070A`) is enforced without a light toggle in [DESIGN.md](file:///home/ideees/Projects/web/porto-improvement/DESIGN.md).
+
+### 11. [Finding 20 — R-31 / Dead Code] Code Hygiene & Visual Rationale
+- Removed unused `ImpactMetric`, `IMPACT_METRICS`, and `skillIndex` from [portfolioData.ts](file:///home/ideees/Projects/web/porto-improvement/src/data/portfolioData.ts), removed unused `onFilterWork` prop and `ProjectCategory` import from [HeroSection.tsx](file:///home/ideees/Projects/web/porto-improvement/src/components/HeroSection.tsx), and removed the decorative `/* === ... === */` banner comment from [index.css](file:///home/ideees/Projects/web/porto-improvement/src/index.css).
+- Documented single-line architectural reasons for typography, navigation index, and radius hierarchy in [DESIGN.md](file:///home/ideees/Projects/web/porto-improvement/DESIGN.md).
+
 ---
 
 ## Verification & Delivery Gate
 
 | Check | Result | Exact Scope & Evidence |
 |---|---|---|
-| Typecheck (`npm run lint` / `tsc --noEmit`) | **PASS** | Ran after final code edit (`useModalA11y.ts`, `CaseStudyModal.tsx`, `HeroSection.tsx`). Exit `0`. |
-| Production Build (`npm run build` / `vite build`) | **PASS** | Ran after final code edit. `2080 modules transformed`, `dist/index.html 3.86 kB`, `dist/assets/index-7RalRtA8.css 70.59 kB`, `dist/assets/index-Bst0Lxv4.js 470.62 kB`, `built in 933ms`. |
-| Contrast Audit (`contrast-check.py`) | **PASS (tokens)** | `#09090B` on `#FF551A`: `6.22:1` (`#09090B` on `#FF6730`: `6.85:1`); `#A1A1AA` on `#07070A`: `7.85:1` and on `#14141A`: `7.16:1`; `#FF551A` on `#07070A`: `6.29:1`; `#FF6B35` on `#07070A`: `7.10:1`; `#FF7340` on `#07070A`: `7.45:1`; `#FF7A45` on `#140504`: `7.71:1` (hero scrim restored to original airy gradient per user request). |
-| Em-Dash Check (`grep -rn "—" src index.html metadata.json`) | **PASS** | `NONE` (checked across prior edit; subsequent edits added no em dashes). |
-| Dark-Surface `zinc-500` Check | **PASS** | `grep -rn "zinc-500" src \| grep -v "print:text-zinc-500"` -> `NONE`. |
-| Asset Integrity Check (`/assets/hafizh/*` in `portfolioData.ts`) | **PASS** | All 21 referenced `/assets/hafizh/*` paths exist on disk (`OK`). |
-| Real Browser Verification (`http://127.0.0.1:4173/`, `1440×900`) | **PASS** | Ran after all code edits: `0` console errors, `32` requests (`0` failed). Verified internal modal wheel scroll (`600px` delta), `body` style clearing (`""`) and `600px`/`800px` page wheel scroll after closing `CaseStudyModal` (via Close button and `Escape`) and `ContactDrawer`, and `44×44px` dimensions on footer `"CV"` and `"Top"` controls. |
+| Typecheck (`npm run lint` / `tsc --noEmit`) | **PASS** | Verified after reverting Findings 15 & 16 (`HeroSection.tsx`, `App.tsx`, `ProcessAndProofSection.tsx`, `FooterSection.tsx`, `AboutSection.tsx`, `Navbar.tsx`, `FloatingMobileShowcase.tsx`, `CaseStudyModal.tsx`, `index.css`, `MagneticButton.tsx`, `ScrollGlassGlint.tsx`). Exit `0`. |
+| Production Build (`npm run build` / `vite build`) | **PASS** | Ran after reverting Findings 15 & 16. `2080 modules transformed`, `dist/index.html 3.86 kB`, `dist/assets/index-MHNjsoHF.css 69.01 kB`, `dist/assets/index-B0tmPqSw.js 470.44 kB`, `built in 1.36s`. |
+| Contrast Audit (`contrast-check.py`) | **PASS (tokens)** | `#09090B` on `#FF551A`: `6.22:1` (`#09090B` on `#FF6730`: `6.85:1`); `#A1A1AA` on `#07070A`: `7.85:1` and on `#14141A`: `7.16:1`; `#FF551A` on `#07070A`: `6.29:1`; `#FF6B35` on `#07070A`: `7.10:1`; `#FF7340` on `#07070A`: `7.45:1`; `#FF7A45` on `#140504`: `7.71:1` (hero scrim preserved airy per user request). |

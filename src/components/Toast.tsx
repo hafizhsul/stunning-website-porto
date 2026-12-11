@@ -21,7 +21,7 @@ export function Toast({ message }: ToastProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: 10, scale: 0.96 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2.5 rounded-full liquid-glass-nav px-4 py-2.5 text-xs font-medium text-white"
+            className="inline-flex items-center gap-2.5 rounded-xl liquid-glass-nav px-4 py-2.5 text-xs font-medium text-white"
           >
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF551A]/18 text-[#FF6B35]">
               <Check className="h-3 w-3" aria-hidden="true" />

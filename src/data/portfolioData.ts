@@ -7,13 +7,6 @@ export interface DisciplineItem {
   title: string;
   targetSection: 'work' | 'experience';
   filterCategory?: ProjectCategory;
-  skillIndex?: number;
-}
-
-export interface ImpactMetric {
-  value: string;
-  label: string;
-  context: string;
 }
 
 export interface ProjectHighlight {
@@ -126,30 +119,6 @@ export const HERO_DISCIPLINES: DisciplineItem[] = [
     index: '04',
     title: 'IT Support & IoT',
     targetSection: 'experience',
-    skillIndex: 0,
-  },
-];
-
-export const IMPACT_METRICS: ImpactMetric[] = [
-  {
-    value: '6',
-    label: 'Featured products shipped',
-    context: 'AI agent tooling, mobile apps, API directory, and enterprise procurement web',
-  },
-  {
-    value: '50+',
-    label: 'Vendor accounts supported',
-    context: 'Maintained & resolved access workflows on PT INKA e-Procurement',
-  },
-  {
-    value: '3.67',
-    label: 'IT Diploma GPA (of 4.00)',
-    context: 'Politeknik Negeri Madiun · D3 Teknologi Informasi · MSIB Batch 6',
-  },
-  {
-    value: '6 Roles',
-    label: 'Engineering & field ops',
-    context: 'Independent, CV Pramita, Eforel, Bangkit Academy, Kominfo Ngawi, PT INKA',
   },
 ];
 

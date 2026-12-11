@@ -234,7 +234,7 @@ export function CaseStudyModal({
                             href={study.links.live}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                            className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-4 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                           >
                             <span>Live demo</span>
                             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -245,7 +245,7 @@ export function CaseStudyModal({
                             href={study.links.source}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-11 items-center gap-2 rounded-full liquid-glass-subtle px-4 text-xs font-semibold text-white hover:border-white/30 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                            className="inline-flex h-11 items-center gap-2 rounded-xl liquid-glass-subtle px-4 text-xs font-semibold text-white hover:border-white/30 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                           >
                             <Github className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Source code</span>
@@ -348,7 +348,7 @@ export function CaseStudyModal({
                           )}
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute right-3.5 bottom-3.5 z-40 inline-flex items-center gap-1.5 rounded-full liquid-glass-nav px-3 py-1.5 text-[11px] font-medium text-white/95 opacity-90 sm:opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                            className="pointer-events-none absolute right-3.5 bottom-3.5 z-40 inline-flex items-center gap-1.5 rounded-lg liquid-glass-nav px-3 py-1.5 text-[11px] font-medium text-white/95 opacity-90 sm:opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
                           >
                             <Maximize2 className="h-3.5 w-3.5 text-[#FF6B35]" />
                             <span>Expand</span>
@@ -362,7 +362,7 @@ export function CaseStudyModal({
                         <span className="text-xs text-zinc-400">
                           View {activeImageIndex + 1} of {gallerySlides.length}
                         </span>
-                        <div className="no-scrollbar inline-flex items-center gap-1 rounded-full liquid-glass-subtle p-1 overflow-x-auto max-w-full">
+                        <div className="no-scrollbar inline-flex items-center gap-1 rounded-xl liquid-glass-subtle p-1 overflow-x-auto max-w-full">
                           {gallerySlides.map((slideKey, idx) => (
                             <button
                               key={slideKey}
@@ -371,7 +371,7 @@ export function CaseStudyModal({
                                 setActiveImageIndex(idx);
                                 setImageError(false);
                               }}
-                              className={`inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
+                              className={`inline-flex min-h-11 items-center rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                                 activeImageIndex === idx
                                   ? 'liquid-glass-lens text-white'
                                   : 'text-zinc-400 hover:text-zinc-200'
@@ -400,7 +400,7 @@ export function CaseStudyModal({
                       <div
                         role="tablist"
                         aria-label="Inspect architecture or UX focus"
-                        className="inline-flex items-center gap-1 rounded-full liquid-glass-subtle p-1 self-start sm:self-auto"
+                        className="inline-flex items-center gap-1 rounded-xl liquid-glass-subtle p-1 self-start sm:self-auto"
                       >
                         {(
                           [
@@ -416,7 +416,7 @@ export function CaseStudyModal({
                               role="tab"
                               aria-selected={isSelected}
                               onClick={() => setFocusTab(tab.id)}
-                              className={`relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
+                              className={`relative inline-flex min-h-11 items-center rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                                 isSelected ? 'text-[#09090B]' : 'text-zinc-400 hover:text-zinc-200'
                               }`}
                             >
@@ -424,7 +424,7 @@ export function CaseStudyModal({
                                 <motion.span
                                   layoutId="modal-focus-tab-pill"
                                   transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                                  className="absolute inset-0 rounded-full bg-[#FF551A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]"
+                                  className="absolute inset-0 rounded-lg bg-[#FF551A] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]"
                                 />
                               )}
                               <span className="relative z-10">{tab.label}</span>
@@ -514,7 +514,7 @@ export function CaseStudyModal({
                         onClose();
                         onDiscussProject(study.projectInquiryScope);
                       }}
-                      className="inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-[#FF551A] px-5 py-2.5 text-sm font-semibold text-[#09090B] hover:bg-[#FF6730] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="inline-flex min-h-11 items-center justify-center gap-2.5 rounded-xl bg-[#FF551A] px-5 py-2.5 text-sm font-semibold text-[#09090B] hover:bg-[#FF6730] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <span>Discuss a similar project</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />

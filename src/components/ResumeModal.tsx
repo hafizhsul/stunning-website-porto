@@ -122,7 +122,7 @@ export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-white px-4 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                 >
                   <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Save PDF</span>
@@ -130,7 +130,7 @@ export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={handleDownloadText}
-                  className="hidden sm:inline-flex h-11 items-center gap-1.5 rounded-full liquid-glass-subtle px-4 text-xs font-medium text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                  className="hidden sm:inline-flex h-11 items-center gap-1.5 rounded-xl liquid-glass-subtle px-4 text-xs font-medium text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Download .txt</span>

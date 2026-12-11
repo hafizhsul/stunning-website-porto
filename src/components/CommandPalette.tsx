@@ -89,8 +89,8 @@ export function CommandPalette({
       {
         id: 'sec-experience',
         group: 'Sections',
-        label: 'Career & Skills',
-        meta: 'Work history, technical pillars & inspector',
+        label: 'Experience',
+        meta: 'Work history at PT INKA, Bangkit, Eforel, Kominfo, CV Pramita',
         icon: 'arrow',
         onSelect: () => {
           onClose();

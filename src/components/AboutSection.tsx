@@ -20,7 +20,7 @@ export function AboutSection({ onOpenContact, onOpenResume }: AboutSectionProps)
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="md:col-span-5"
         >
@@ -33,7 +33,7 @@ export function AboutSection({ onOpenContact, onOpenResume }: AboutSectionProps)
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="md:col-span-7 md:pl-4 lg:pl-8 md:pt-2"
         >
@@ -53,7 +53,7 @@ export function AboutSection({ onOpenContact, onOpenResume }: AboutSectionProps)
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full liquid-glass-subtle px-4.5 text-sm font-medium text-zinc-100 hover:border-white/30 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl liquid-glass-subtle px-4.5 text-sm font-medium text-zinc-100 hover:border-white/30 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
               >
                 <FileText className="h-4 w-4 text-zinc-300" aria-hidden="true" />
                 <span>View CV</span>

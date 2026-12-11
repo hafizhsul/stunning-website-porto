@@ -208,7 +208,7 @@ export function ContactDrawer({
 
                     <a
                       href={mailtoHref}
-                      className="flex h-11 w-full items-center justify-center gap-2 rounded-full liquid-glass-subtle px-5 text-sm font-semibold text-white hover:border-white/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                      className="flex h-11 w-full items-center justify-center gap-2 rounded-xl liquid-glass-subtle px-5 text-sm font-semibold text-white hover:border-white/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                     >
                       <Mail className="h-4 w-4 text-zinc-300" aria-hidden="true" />
                       <span>Open pre-filled in Email app</span>
