@@ -142,8 +142,8 @@ export function HeroSection({ onSelectDiscipline }: HeroSectionProps) {
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="md:col-span-7"
             >
-              <p className="text-sm sm:text-base md:text-lg font-medium text-white/92 mb-2.5 sm:mb-3 drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
-                Hey, I&apos;m Hafizh —
+              <p className="text-sm sm:text-base md:text-lg font-medium text-white mb-2.5 sm:mb-3 drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
+                Hey, I&apos;m Hafizh,
               </p>
               <h1 className="font-display text-[clamp(2.75rem,11vw,5.6rem)] md:text-[clamp(3.1rem,6.2vw,5.6rem)] font-extrabold leading-[0.95] tracking-[-0.038em] text-white [text-wrap:balance] drop-shadow-[0_6px_28px_rgba(0,0,0,0.38)]">
                 Software

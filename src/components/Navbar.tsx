@@ -135,7 +135,7 @@ export function Navbar({ activeSection, onOpenContact }: NavbarProps) {
               e.preventDefault();
               handleNavClick('#home');
             }}
-            className="font-display text-[15px] sm:text-base md:text-[17px] font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF551A] rounded-sm"
+            className="inline-flex min-h-11 items-center font-display text-[15px] sm:text-base md:text-[17px] font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] rounded-sm"
           >
             Hafizh Sulthan
           </a>
@@ -164,7 +164,7 @@ export function Navbar({ activeSection, onOpenContact }: NavbarProps) {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className={`relative rounded-full px-3 lg:px-3.5 py-1.5 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
+                className={`relative inline-flex min-h-11 items-center rounded-full px-3 lg:px-3.5 py-2 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                   isActive ? 'text-white' : 'text-white/80 hover:text-white'
                 }`}
               >
@@ -195,10 +195,10 @@ export function Navbar({ activeSection, onOpenContact }: NavbarProps) {
             <button
               type="button"
               onClick={() => onOpenContact()}
-              className="group inline-flex h-9 md:h-10 items-center gap-2.5 rounded-full bg-white pl-4 pr-1.5 text-[13px] font-semibold text-[#09090B] shadow-[0_6px_24px_rgba(0,0,0,0.24)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+              className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-white pl-4 pr-1.5 text-[13px] font-semibold text-[#09090B] shadow-[0_6px_24px_rgba(0,0,0,0.24)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
             >
               <span>Get in touch</span>
-              <span className="flex h-6 w-6 md:h-7 md:w-7 items-center justify-center rounded-full bg-[#FF551A] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FF551A] text-[#09090B] transition-transform duration-200 group-hover:translate-x-0.5">
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </button>
@@ -209,7 +209,7 @@ export function Navbar({ activeSection, onOpenContact }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-full liquid-glass-subtle text-white hover:bg-white/15 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+            className="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-full liquid-glass-subtle text-white hover:bg-white/15 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -237,7 +237,7 @@ export function Navbar({ activeSection, onOpenContact }: NavbarProps) {
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className={`flex h-12 items-center justify-between rounded-2xl px-4 text-[15px] font-medium transition-colors ${
+                    className={`flex h-12 items-center justify-between rounded-2xl px-4 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                       isActive
                         ? 'liquid-glass-lens text-white'
                         : 'text-zinc-200 hover:bg-white/[0.06] hover:text-white'
@@ -253,10 +253,10 @@ export function Navbar({ activeSection, onOpenContact }: NavbarProps) {
                   setMobileMenuOpen(false);
                   onOpenContact();
                 }}
-                className="mt-2.5 inline-flex h-12 items-center justify-between rounded-full bg-white pl-5 pr-1.5 text-sm font-semibold text-[#09090B] cursor-pointer"
+                className="mt-2.5 inline-flex h-12 items-center justify-between rounded-full bg-white pl-5 pr-1.5 text-sm font-semibold text-[#09090B] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
               >
                 <span>Get in touch</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FF551A] text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FF551A] text-[#09090B]">
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </button>

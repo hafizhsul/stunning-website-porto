@@ -178,7 +178,7 @@ export function SelectedWorksSection({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onSelectCategory(category)}
-                className={`relative rounded-full px-3.5 sm:px-4 py-2 text-xs md:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
+                className={`relative inline-flex min-h-11 items-center rounded-full px-3.5 sm:px-4 py-2 text-xs md:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                   isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
@@ -206,15 +206,33 @@ export function SelectedWorksSection({
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
           className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"
         >
-          {filteredStudies.map((study, idx) => (
-            <GlassProjectCard
-              key={study.id}
-              study={study}
-              index={idx}
-              prefersReducedMotion={prefersReducedMotion}
-              onOpenCaseStudy={onOpenCaseStudy}
-            />
-          ))}
+          {filteredStudies.length === 0 ? (
+            <div className="md:col-span-2 rounded-3xl liquid-glass p-8 sm:p-10 text-center">
+              <p className="font-display text-lg font-semibold text-white">
+                No projects in {activeCategory} yet.
+              </p>
+              <p className="mt-2 text-sm text-zinc-400">
+                Try another category or reset to view all shipped projects.
+              </p>
+              <button
+                type="button"
+                onClick={() => onSelectCategory('All Work')}
+                className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#FF551A] px-5 text-sm font-semibold text-[#09090B] hover:bg-[#FF6730] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Show all projects
+              </button>
+            </div>
+          ) : (
+            filteredStudies.map((study, idx) => (
+              <GlassProjectCard
+                key={study.id}
+                study={study}
+                index={idx}
+                prefersReducedMotion={prefersReducedMotion}
+                onOpenCaseStudy={onOpenCaseStudy}
+              />
+            ))
+          )}
         </motion.div>
       </AnimatePresence>
 
@@ -224,7 +242,7 @@ export function SelectedWorksSection({
           href={PROFILE.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-10 items-center gap-2 rounded-full liquid-glass-subtle px-4.5 text-xs font-medium text-zinc-200 hover:border-white/28 hover:text-white transition-colors"
+          className="inline-flex h-11 items-center gap-2 rounded-full liquid-glass-subtle px-5 text-xs font-medium text-zinc-200 hover:border-white/28 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
         >
           <span>More on GitHub</span>
           <ArrowUpRight className="h-3.5 w-3.5 text-[#FF7340]" aria-hidden="true" />

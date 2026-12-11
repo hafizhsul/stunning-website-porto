@@ -60,7 +60,7 @@ export function ProcessAndProofSection() {
               Where I&apos;ve Worked
             </h2>
           </div>
-          <p className="text-xs text-zinc-500">Select any role to view highlights</p>
+          <p className="text-xs text-zinc-400">Select any role to view highlights</p>
         </div>
 
         <div
@@ -126,7 +126,7 @@ export function ProcessAndProofSection() {
                       className="overflow-hidden"
                     >
                       <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 px-5 sm:px-7 md:px-9 pb-6 pt-1">
-                        <p className="md:col-span-3 text-xs text-zinc-500">{exp.location}</p>
+                        <p className="md:col-span-3 text-xs text-zinc-400">{exp.location}</p>
                         <ul className="md:col-span-9 space-y-2 text-sm leading-relaxed text-zinc-300 border-t border-white/[0.08] pt-4 md:border-t-0 md:pt-0">
                           {exp.points.map((point) => (
                             <li key={point} className="flex gap-3">

@@ -63,10 +63,10 @@ export function AboutSection({ onOpenContact, onOpenResume }: AboutSectionProps)
                 <button
                   type="button"
                   onClick={() => onOpenContact('Web Application')}
-                  className="group inline-flex h-11 w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-[#FF551A] pl-5 pr-1.5 text-sm font-semibold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_10px_28px_-6px_rgba(255,85,26,0.55)] transition-all duration-150 hover:bg-[#FF6730] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  className="group inline-flex h-11 w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-[#FF551A] pl-5 pr-1.5 text-sm font-semibold text-[#09090B] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_10px_28px_-6px_rgba(255,85,26,0.55)] transition-all duration-150 hover:bg-[#FF6730] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   <span>Get in touch</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#FF551A] transition-transform duration-200 group-hover:translate-x-0.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#09090B] text-[#FF551A] transition-transform duration-200 group-hover:translate-x-0.5">
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </button>

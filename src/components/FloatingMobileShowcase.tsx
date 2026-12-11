@@ -2,6 +2,7 @@ export interface ShowcaseScreen {
   src: string;
   alt: string;
   topCapColor?: string;
+  cropTop?: boolean;
 }
 
 export interface ShowcaseSplash {
@@ -141,6 +142,7 @@ export function FloatingMobileShowcase({
         const slotIndex = splash ? idx + 1 : idx;
         const slot = FOUR_CARD_SLOTS[slotIndex];
         const capColor = screen.topCapColor ?? '#FAF8F5';
+        const shouldCropTop = screen.cropTop !== false;
 
         return (
           <div
@@ -156,18 +158,23 @@ export function FloatingMobileShowcase({
             }}
             className="absolute aspect-[9/19.2] flex flex-col overflow-hidden ring-1 ring-black/10 shadow-[0_22px_40px_-12px_rgba(45,12,4,0.36),0_6px_16px_-4px_rgba(0,0,0,0.16)]"
           >
-            {/* Clean safe-area cap hiding emulator camera cutout */}
-            <div
-              aria-hidden="true"
-              style={{ backgroundColor: capColor }}
-              className="h-[3.6%] w-full shrink-0"
-            />
+            {shouldCropTop && (
+              <div
+                aria-hidden="true"
+                style={{ backgroundColor: capColor }}
+                className="h-[3.6%] w-full shrink-0"
+              />
+            )}
             <div className="relative flex-1 w-full overflow-hidden">
               <img
                 src={screen.src}
                 alt={screen.alt}
                 referrerPolicy="no-referrer"
-                className="w-[103.4%] max-w-none -ml-[1.7%] h-[104.8%] -mt-[4.8%] object-cover object-bottom"
+                className={
+                  shouldCropTop
+                    ? 'w-[103.4%] max-w-none -ml-[1.7%] h-[104.8%] -mt-[4.8%] object-cover object-bottom'
+                    : 'h-full w-full object-cover object-top'
+                }
               />
             </div>
           </div>

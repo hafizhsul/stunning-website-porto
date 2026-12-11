@@ -88,7 +88,7 @@ export function FooterSection({
                 className="group inline-flex h-12 w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-white pl-6 pr-2 text-sm font-semibold text-[#09090B] shadow-[0_8px_28px_rgba(255,255,255,0.16)] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF551A]"
               >
                 <span>Get in touch</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF551A] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FF551A] text-[#09090B] transition-transform duration-200 group-hover:translate-x-0.5">
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </button>
@@ -106,18 +106,18 @@ export function FooterSection({
         </div>
 
         {/* Real Social Links Row */}
-        <div className="relative z-10 mt-9 sm:mt-10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 sm:gap-x-7 gap-y-3 border-t border-white/[0.1] pt-6 text-xs text-zinc-400">
+        <div className="relative z-10 mt-9 sm:mt-10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 border-t border-white/[0.1] pt-5 text-xs text-zinc-400">
           {SOCIAL_LINKS.map((item) => (
             <a
               key={item.label}
               href={item.href}
               target={item.href.startsWith('http') ? '_blank' : undefined}
               rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors min-w-0"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 hover:text-white transition-colors min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
             >
               <span className="font-medium text-zinc-200">{item.label}</span>
-              <span className="hidden sm:inline text-zinc-500">· {item.handle}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline text-zinc-400">· {item.handle}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
             </a>
           ))}
         </div>
@@ -127,13 +127,13 @@ export function FooterSection({
       <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.1] pt-6 sm:pt-7 text-xs text-zinc-400 text-center sm:text-left">
         <p className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
           <span>© 2026 {PROFILE.fullName}</span>
-          <span aria-hidden="true" className="text-zinc-600">
+          <span aria-hidden="true" className="text-zinc-400">
             ·
           </span>
           <span>{PROFILE.location}</span>
           {localTime && (
             <>
-              <span aria-hidden="true" className="text-zinc-600">
+              <span aria-hidden="true" className="text-zinc-400">
                 ·
               </span>
               <span className="font-mono text-[11px] tabular-nums text-zinc-300">
@@ -143,11 +143,11 @@ export function FooterSection({
           )}
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 hover:text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF551A] rounded-sm"
+            className="hidden sm:inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2.5 font-mono text-[11px] text-zinc-400 hover:text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] rounded-sm"
           >
             <Command className="h-3 w-3" aria-hidden="true" />
             <span>K Quick Jump</span>
@@ -155,20 +155,20 @@ export function FooterSection({
           <button
             type="button"
             onClick={onOpenResume}
-            className="hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center px-2.5 hover:text-white transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] rounded-sm"
           >
             CV
           </button>
-          <a href="#home" className="hover:text-white transition-colors whitespace-nowrap">
+          <a href="#home" className="inline-flex min-h-11 min-w-11 items-center justify-center px-2.5 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] rounded-sm">
             Top
           </a>
-          <a href="#about" className="hover:text-white transition-colors whitespace-nowrap">
+          <a href="#about" className="inline-flex min-h-11 min-w-11 items-center justify-center px-2.5 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] rounded-sm">
             About
           </a>
-          <a href="#work" className="hover:text-white transition-colors whitespace-nowrap">
+          <a href="#work" className="inline-flex min-h-11 min-w-11 items-center justify-center px-2.5 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] rounded-sm">
             Work
           </a>
-          <a href="#experience" className="hover:text-white transition-colors whitespace-nowrap">
+          <a href="#experience" className="inline-flex min-h-11 min-w-11 items-center justify-center px-2.5 hover:text-white transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] rounded-sm">
             Experience
           </a>
         </div>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Download, ExternalLink, Printer, X } from 'lucide-react';
 import {
@@ -7,6 +7,7 @@ import {
   PROFILE,
   SKILL_GROUPS,
 } from '../data/portfolioData';
+import { useModalA11y } from '../utils/useModalA11y';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -16,23 +17,20 @@ interface ResumeModalProps {
 
 export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
   const prefersReducedMotion = useReducedMotion();
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useModalA11y(isOpen, modalRef, closeButtonRef);
 
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
   const handlePrint = () => {
@@ -51,14 +49,14 @@ export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
       '',
       'WORK EXPERIENCE',
       ...EXPERIENCE_TIMELINE.flatMap((exp) => [
-        `${exp.role} — ${exp.company} (${exp.period}) | ${exp.location}`,
+        `${exp.role} · ${exp.company} (${exp.period}) | ${exp.location}`,
         ...exp.points.map((point) => `  • ${point}`),
         '',
       ]),
       'FEATURED PROJECTS',
       ...CASE_STUDIES.map(
         (study) =>
-          `  • ${study.title} (${study.year}) [${study.stack.join(', ')}] — ${study.summary}`
+          `  • ${study.title} (${study.year}) [${study.stack.join(', ')}]: ${study.summary}`
       ),
       '',
       'CORE CAPABILITIES',
@@ -98,6 +96,7 @@ export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
 
           {/* Liquid Glass CV Sheet */}
           <motion.div
+            ref={modalRef}
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12, scale: 0.985 }}
@@ -123,7 +122,7 @@ export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors cursor-pointer"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                 >
                   <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Save PDF</span>
@@ -131,16 +130,17 @@ export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={handleDownloadText}
-                  className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-full liquid-glass-subtle px-3.5 text-xs font-medium text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer"
+                  className="hidden sm:inline-flex h-11 items-center gap-1.5 rounded-full liquid-glass-subtle px-4 text-xs font-medium text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Download .txt</span>
                 </button>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={onClose}
                   aria-label="Close CV preview"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full liquid-glass-subtle text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full liquid-glass-subtle text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -157,10 +157,10 @@ export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
                 <p className="mt-1 text-sm font-medium text-[#FF7340] print:text-zinc-700">
                   {PROFILE.roleTitle} · IT Support &amp; Full-Stack / Mobile Development
                 </p>
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-zinc-400 print:text-zinc-600">
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400 print:text-zinc-600">
                   <span>{PROFILE.location}</span>
                   <span>·</span>
-                  <a href={`mailto:${PROFILE.email}`} className="hover:text-white">
+                  <a href={`mailto:${PROFILE.email}`} className="inline-flex min-h-11 items-center rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]">
                     {PROFILE.email}
                   </a>
                   <span>·</span>
@@ -168,7 +168,7 @@ export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
                     href={PROFILE.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-white"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                   >
                     <span>github.com/hafizhsul</span>
                     <ExternalLink className="h-3 w-3 print:hidden" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function ResumeModal({ isOpen, onClose, onNotify }: ResumeModalProps) {
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-white"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                   >
                     <span>linkedin.com/in/hafizhsulthan</span>
                     <ExternalLink className="h-3 w-3 print:hidden" aria-hidden="true" />

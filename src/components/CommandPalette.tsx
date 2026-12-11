@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Copy, CornerDownLeft, FileText, Mail, Search, X } from 'lucide-react';
 import { CASE_STUDIES, type CaseStudy } from '../data/portfolioData';
+import { useModalA11y } from '../utils/useModalA11y';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -33,8 +34,11 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const paletteRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  useModalA11y(isOpen, paletteRef, inputRef);
 
   const items: CommandItem[] = useMemo(
     () => [
@@ -145,8 +149,6 @@ export function CommandPalette({
     if (isOpen) {
       setQuery('');
       setActiveIndex(0);
-      const timer = window.setTimeout(() => inputRef.current?.focus(), 30);
-      return () => window.clearTimeout(timer);
     }
   }, [isOpen]);
 
@@ -156,8 +158,6 @@ export function CommandPalette({
 
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -178,10 +178,7 @@ export function CommandPalette({
     };
 
     window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose, filtered, activeIndex]);
 
   const groups: Array<'Case Studies' | 'Sections' | 'Actions'> = [
@@ -209,6 +206,7 @@ export function CommandPalette({
           />
 
           <motion.div
+            ref={paletteRef}
             initial={prefersReducedMotion ? false : { opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8, scale: 0.98 }}
@@ -216,21 +214,22 @@ export function CommandPalette({
             className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl liquid-glass-modal"
           >
             {/* Search Input */}
-            <div className="flex items-center gap-3 border-b border-white/[0.1] px-5 py-4">
+            <div className="flex items-center gap-3 border-b border-white/[0.1] px-5 py-3 focus-within:border-[#FF551A]/70">
               <Search className="h-4 w-4 text-zinc-400 shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
+                aria-label="Search case studies, sections, or actions"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to a case study, section, or action..."
-                className="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                className="w-full min-h-11 rounded-lg bg-transparent px-1 text-sm text-white placeholder:text-zinc-400 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#FF551A]"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-zinc-400 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -249,7 +248,7 @@ export function CommandPalette({
 
                   return (
                     <div key={groupName} className="mb-2 last:mb-0">
-                      <p className="px-3 py-1.5 text-[11px] font-medium text-zinc-500">
+                      <p className="px-3 py-1.5 text-[11px] font-medium text-zinc-400">
                         {groupName}
                       </p>
                       <div className="space-y-0.5">
@@ -263,7 +262,7 @@ export function CommandPalette({
                               type="button"
                               onMouseEnter={() => setActiveIndex(flatIdx)}
                               onClick={item.onSelect}
-                              className={`flex w-full items-center justify-between gap-4 rounded-2xl px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
+                              className={`flex min-h-11 w-full items-center justify-between gap-4 rounded-2xl px-3.5 py-2.5 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF551A] ${
                                 isHighlighted
                                   ? 'liquid-glass-lens text-white'
                                   : 'text-zinc-300 hover:bg-white/[0.05]'
@@ -275,7 +274,7 @@ export function CommandPalette({
                               </div>
                               <span
                                 className={`shrink-0 transition-colors ${
-                                  isHighlighted ? 'text-[#FF6B35]' : 'text-zinc-500'
+                                  isHighlighted ? 'text-[#FF6B35]' : 'text-zinc-400'
                                 }`}
                               >
                                 {item.icon === 'mail' ? (

@@ -197,16 +197,29 @@ export default function App() {
     handleNavigateSection(discipline.targetSection);
   };
 
+  const anyOverlayOpen =
+    Boolean(selectedCaseStudy) || contactOpen || resumeOpen || commandOpen;
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[#07070A] text-[#F4F4F5] print:bg-white print:text-black">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] inline-flex min-h-11 items-center rounded-full bg-[#FF551A] px-5 text-sm font-semibold text-[#09090B] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Skip to main content
+        </a>
+
         {/* Clean Obsidian Backdrop with Scroll-Drifting Ambient Glow Pools for Liquid Glass Refraction */}
         <AmbientGlowBackdrop />
 
-        <div className={resumeOpen ? 'print:hidden' : undefined}>
+        <div
+          inert={anyOverlayOpen}
+          className={resumeOpen ? 'print:hidden' : undefined}
+        >
           <Navbar activeSection={activeSection} onOpenContact={handleOpenContact} />
 
-          <main className="relative z-10">
+          <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
             <HeroSection onSelectDiscipline={handleSelectDiscipline} />
             <AboutSection
               onOpenContact={handleOpenContact}

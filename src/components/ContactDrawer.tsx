@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check, Copy, ExternalLink, Mail, MessageCircle, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { copyToClipboard } from '../utils/clipboard';
+import { useModalA11y } from '../utils/useModalA11y';
 
 interface ContactDrawerProps {
   isOpen: boolean;
@@ -34,6 +35,10 @@ export function ContactDrawer({
   const [submitted, setSubmitted] = useState(false);
 
   const prefersReducedMotion = useReducedMotion();
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useModalA11y(isOpen, drawerRef, closeButtonRef);
 
   useEffect(() => {
     if (initialScope && SCOPES.includes(initialScope)) {
@@ -43,20 +48,13 @@ export function ContactDrawer({
 
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
   const formattedMessage = useMemo(() => {
@@ -80,7 +78,7 @@ export function ContactDrawer({
   }, [formattedMessage]);
 
   const mailtoHref = useMemo(() => {
-    const subject = `[Portfolio Inquiry] ${selectedScope} — ${name.trim() || 'New Contact'}`;
+    const subject = `[Portfolio Inquiry] ${selectedScope} - ${name.trim() || 'New Contact'}`;
     return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
       formattedMessage
     )}`;
@@ -139,6 +137,7 @@ export function ContactDrawer({
 
           {/* Slide-Over Panel */}
           <motion.div
+            ref={drawerRef}
             initial={prefersReducedMotion ? false : { x: '100%' }}
             animate={{ x: 0 }}
             exit={prefersReducedMotion ? undefined : { x: '100%' }}
@@ -159,10 +158,11 @@ export function ContactDrawer({
                 </p>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close contact drawer"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full liquid-glass-subtle text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full liquid-glass-subtle text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -195,20 +195,20 @@ export function ContactDrawer({
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex h-12 w-full items-center justify-between rounded-full bg-[#FF551A] pl-5 pr-2 text-sm font-semibold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] hover:bg-[#FF6730] transition-colors"
+                      className="group flex h-12 w-full items-center justify-between rounded-full bg-[#FF551A] pl-5 pr-2 text-sm font-semibold text-[#09090B] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] hover:bg-[#FF6730] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <span className="inline-flex items-center gap-2.5">
                         <MessageCircle className="h-4 w-4" aria-hidden="true" />
                         <span>Send pre-filled via WhatsApp</span>
                       </span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#FF551A] transition-transform duration-200 group-hover:translate-x-0.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#09090B] text-[#FF551A] transition-transform duration-200 group-hover:translate-x-0.5">
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                     </a>
 
                     <a
                       href={mailtoHref}
-                      className="flex h-11 w-full items-center justify-center gap-2 rounded-full liquid-glass-subtle px-5 text-sm font-semibold text-white hover:border-white/30 transition-colors"
+                      className="flex h-11 w-full items-center justify-center gap-2 rounded-full liquid-glass-subtle px-5 text-sm font-semibold text-white hover:border-white/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                     >
                       <Mail className="h-4 w-4 text-zinc-300" aria-hidden="true" />
                       <span>Open pre-filled in Email app</span>
@@ -218,15 +218,15 @@ export function ContactDrawer({
                   {/* Summary Preview */}
                   <div className="mt-6 rounded-2xl liquid-glass-subtle p-4 text-xs space-y-2.5 text-zinc-300">
                     <div className="flex justify-between gap-4">
-                      <span className="text-zinc-500">Topic</span>
+                      <span className="text-zinc-400">Topic</span>
                       <span className="font-medium text-white">{selectedScope}</span>
                     </div>
                     <div className="flex justify-between gap-4">
-                      <span className="text-zinc-500">Timeline</span>
+                      <span className="text-zinc-400">Timeline</span>
                       <span className="font-medium text-white">{selectedTimeline}</span>
                     </div>
                     <div className="flex justify-between gap-4">
-                      <span className="text-zinc-500">Reply email</span>
+                      <span className="text-zinc-400">Reply email</span>
                       <span className="font-medium text-white truncate">{email.trim()}</span>
                     </div>
                     <div className="border-t border-white/[0.08] pt-2.5 flex items-center justify-between gap-3">
@@ -234,7 +234,7 @@ export function ContactDrawer({
                       <button
                         type="button"
                         onClick={handleCopyDraft}
-                        className="inline-flex items-center gap-1 text-zinc-300 hover:text-white shrink-0 cursor-pointer"
+                        className="inline-flex min-h-11 items-center gap-1 px-2 text-zinc-300 hover:text-white shrink-0 cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                       >
                         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Copy</span>
@@ -242,18 +242,18 @@ export function ContactDrawer({
                     </div>
                   </div>
 
-                  <div className="mt-7 flex items-center justify-between gap-4">
+                  <div className="mt-5 flex items-center justify-between gap-4">
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="text-xs font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex min-h-11 items-center px-2 text-xs font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                     >
                       Edit message
                     </button>
                     <button
                       type="button"
                       onClick={onClose}
-                      className="text-xs font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex min-h-11 items-center px-2 text-xs font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                     >
                       Back to portfolio
                     </button>
@@ -274,7 +274,7 @@ export function ContactDrawer({
                             key={scope}
                             type="button"
                             onClick={() => setSelectedScope(scope)}
-                            className={`h-11 rounded-xl border px-3 text-xs font-medium text-left transition-colors cursor-pointer ${
+                            className={`h-11 rounded-xl border px-3 text-xs font-medium text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                               active
                                 ? 'border-[#FF551A]/75 bg-[#FF551A]/18 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.28)]'
                                 : 'liquid-glass-subtle text-zinc-300 hover:border-white/25'
@@ -300,7 +300,7 @@ export function ContactDrawer({
                             key={item}
                             type="button"
                             onClick={() => setSelectedTimeline(item)}
-                            className={`h-10 rounded-xl px-2 text-xs font-medium text-center transition-colors whitespace-nowrap cursor-pointer ${
+                            className={`h-11 rounded-xl px-2 text-xs font-medium text-center transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                               active
                                 ? 'liquid-glass-lens text-white'
                                 : 'liquid-glass-subtle text-zinc-400 hover:text-zinc-200'
@@ -332,7 +332,7 @@ export function ContactDrawer({
                           if (error) setError('');
                         }}
                         placeholder="Your full name"
-                        className="w-full h-11 rounded-xl bg-white/[0.045] backdrop-blur-md border border-white/15 px-4 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF551A] focus:bg-white/[0.07] focus:outline-none transition-colors"
+                        className="w-full h-11 rounded-xl bg-white/[0.045] backdrop-blur-md border border-white/15 px-4 text-sm text-white placeholder:text-zinc-400 focus:border-[#FF551A] focus:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FF551A] transition-colors"
                       />
                     </div>
 
@@ -353,7 +353,7 @@ export function ContactDrawer({
                           if (error) setError('');
                         }}
                         placeholder="you@company.com"
-                        className="w-full h-11 rounded-xl bg-white/[0.045] backdrop-blur-md border border-white/15 px-4 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF551A] focus:bg-white/[0.07] focus:outline-none transition-colors"
+                        className="w-full h-11 rounded-xl bg-white/[0.045] backdrop-blur-md border border-white/15 px-4 text-sm text-white placeholder:text-zinc-400 focus:border-[#FF551A] focus:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FF551A] transition-colors"
                       />
                     </div>
 
@@ -373,8 +373,8 @@ export function ContactDrawer({
                           setMessage(e.target.value);
                           if (error) setError('');
                         }}
-                        placeholder="Tell me what you need—from hardware/network troubleshooting and IT support to building a web or mobile app..."
-                        className="w-full rounded-xl bg-white/[0.045] backdrop-blur-md border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#FF551A] focus:bg-white/[0.07] focus:outline-none transition-colors resize-none"
+                        placeholder="Tell me what you need, from hardware/network troubleshooting and IT support to building a web or mobile app..."
+                        className="w-full rounded-xl bg-white/[0.045] backdrop-blur-md border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:border-[#FF551A] focus:bg-white/[0.07] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#FF551A] transition-colors resize-none"
                       />
                     </div>
                   </div>
@@ -388,19 +388,19 @@ export function ContactDrawer({
                   <div className="space-y-3 pt-1">
                     <button
                       type="submit"
-                      className="group flex h-12 w-full items-center justify-between rounded-full bg-[#FF551A] pl-6 pr-2 text-sm font-semibold text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] hover:bg-[#FF6730] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="group flex h-12 w-full items-center justify-between rounded-full bg-[#FF551A] pl-6 pr-2 text-sm font-semibold text-[#09090B] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] hover:bg-[#FF6730] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <span>Prepare WhatsApp / Email handoff</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#FF551A] transition-transform duration-200 group-hover:translate-x-0.5">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#09090B] text-[#FF551A] transition-transform duration-200 group-hover:translate-x-0.5">
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </button>
 
-                    <p className="text-center text-xs text-zinc-500">
+                    <p className="text-center text-xs text-zinc-400">
                       Or reach out directly via{' '}
                       <a
                         href={`mailto:${PROFILE.email}`}
-                        className="text-zinc-300 hover:text-white underline underline-offset-4 transition-colors"
+                        className="inline-flex min-h-11 items-center px-1 text-zinc-300 hover:text-white underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] rounded-sm"
                       >
                         {PROFILE.email}
                       </a>{' '}
@@ -409,7 +409,7 @@ export function ContactDrawer({
                         href={PROFILE.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-zinc-300 hover:text-white underline underline-offset-4 transition-colors"
+                        className="inline-flex min-h-11 items-center px-1 text-zinc-300 hover:text-white underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] rounded-sm"
                       >
                         WhatsApp
                       </a>

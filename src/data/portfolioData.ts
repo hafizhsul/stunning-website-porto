@@ -1,5 +1,3 @@
-import sakuFloatingPreview from '../assets/images/saku_floating_ui_1796910050181.jpg';
-import stuntzillaFloatingPreview from '../assets/images/stuntzilla_floating_ui_1796910040712.jpg';
 import type { ShowcaseScreen, ShowcaseSplash } from '../components/FloatingMobileShowcase';
 
 export type ProjectCategory = 'All Work' | 'Mobile' | 'Frontend' | 'Full-stack';
@@ -203,12 +201,46 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Personal Finance',
     role: 'Mobile Engineer & UI Designer',
     stack: ['React Native', 'Expo', 'TypeScript'],
-    image: sakuFloatingPreview,
-    gallery: [sakuFloatingPreview],
-    imageAlt: 'Saku personal finance app showcased across four floating frameless UI screens on an emerald gradient',
+    image: '/assets/hafizh/saku-1.webp',
+    gallery: [
+      '/assets/hafizh/saku-1.webp',
+      '/assets/hafizh/saku-2.webp',
+      '/assets/hafizh/saku-3.webp',
+      '/assets/hafizh/saku-4.webp',
+    ],
+    floatingShowcase: {
+      gradient: 'linear-gradient(128deg, #D1FAE5 0%, #34D399 48%, #047857 100%)',
+      screens: [
+        {
+          src: '/assets/hafizh/saku-1.webp',
+          alt: 'Saku home overview screen showing monthly balance and recent transactions',
+          topCapColor: '#F7FAF8',
+          cropTop: false,
+        },
+        {
+          src: '/assets/hafizh/saku-2.webp',
+          alt: 'Saku transaction history list with income and expense totals',
+          topCapColor: '#F7FAF8',
+          cropTop: false,
+        },
+        {
+          src: '/assets/hafizh/saku-3.webp',
+          alt: 'Saku analytics chart tracking 7-day spending against average target',
+          topCapColor: '#F7FAF8',
+          cropTop: false,
+        },
+        {
+          src: '/assets/hafizh/saku-4.webp',
+          alt: 'Saku budget allocation sheet for dividing monthly categories',
+          topCapColor: '#767978',
+          cropTop: false,
+        },
+      ],
+    },
+    imageAlt: 'Saku personal finance app showcased across four real floating mobile screenshots',
     featuredSpan: 'wide',
     summary:
-      'Calm personal finance tracker for recording income & expenses, monthly budgets, and automatic recurring transactions—built offline-first so data stays private on device.',
+      'Calm personal finance tracker for recording income & expenses, monthly budgets, and automatic recurring transactions, built offline-first so data stays private on device.',
     outcomeHeadline: 'Offline-first privacy with automated recurring ledger',
     overview:
       'Many personal budgeting apps overwhelm users with cloud sign-ups, ads, and cluttered financial charts. Saku was designed as a calm, frictionless daily ledger built with React Native, Expo, and TypeScript.',
@@ -290,7 +322,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       splash: {
         title: 'Interval Fit',
         background: '#040507',
-        imageSrc: '/assets/aistudio/WhatsApp_Image_2026-08-03_at_12.58.09_1146f866.jpeg',
+        imageSrc: '/assets/hafizh/intervalfit-splash.jpeg',
         imageAlt: 'IntervalFit app splash screen showing logo and tagline',
       },
       screens: [
@@ -385,9 +417,39 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Health Tech',
     role: 'Android Developer (Bangkit Cohort)',
     stack: ['Kotlin', 'Android'],
-    image: stuntzillaFloatingPreview,
-    gallery: [stuntzillaFloatingPreview],
-    imageAlt: 'StuntZilla Android health app showcased across four floating frameless UI screens on a sky-blue gradient',
+    image: '/assets/hafizh/stuntzilla-1.webp',
+    gallery: [
+      '/assets/hafizh/stuntzilla-1.webp',
+      '/assets/hafizh/stuntzilla-2.webp',
+      '/assets/hafizh/stuntzilla-3.webp',
+    ],
+    floatingShowcase: {
+      gradient: 'linear-gradient(128deg, #E0F7FE 0%, #7DD3FC 48%, #0284C7 100%)',
+      splash: {
+        title: 'StuntZilla',
+        background: '#1ABAE6',
+        imageSrc: '/assets/hafizh/stuntzilla-splash.webp',
+        imageAlt: 'StuntZilla app splash screen',
+      },
+      screens: [
+        {
+          src: '/assets/hafizh/stuntzilla-1.webp',
+          alt: 'StuntZilla home screen showing daily child nutrition targets and schedule',
+          topCapColor: '#FAFAFA',
+        },
+        {
+          src: '/assets/hafizh/stuntzilla-2.webp',
+          alt: 'StuntZilla feeding reminder bottom sheet modal',
+          topCapColor: '#C5C5C5',
+        },
+        {
+          src: '/assets/hafizh/stuntzilla-3.webp',
+          alt: 'StuntZilla activity history log screen',
+          topCapColor: '#FAFAFA',
+        },
+      ],
+    },
+    imageAlt: 'StuntZilla Android health app showcased across real floating mobile screenshots',
     featuredSpan: 'wide',
     summary:
       'Native Android application built with Kotlin during Bangkit Academy to assist parents and community health workers with early stunting symptom detection.',
@@ -418,7 +480,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: 'Technical Support & Field Ops',
     subtitle: 'Hardware · Networks · End Users',
     summary:
-      'Hands-on field experience supporting real operations—from field-office workstations and printers in remote construction sites to daily network troubleshooting and IoT device configuration.',
+      'Hands-on field experience supporting real operations, from field-office workstations and printers in remote construction sites to daily network troubleshooting and IoT device configuration.',
     capabilities: [
       'Hardware & software troubleshooting',
       'Application installation & system configuration',

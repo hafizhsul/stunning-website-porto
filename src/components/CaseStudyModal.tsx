@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, Maximize2, X } from 'lucide-react';
 import { CASE_STUDIES, type CaseStudy } from '../data/portfolioData';
 import { FloatingMobileShowcase } from './FloatingMobileShowcase';
+import { useModalA11y } from '../utils/useModalA11y';
 
 interface CaseStudyModalProps {
   study: CaseStudy | null;
@@ -23,7 +24,29 @@ export function CaseStudyModal({
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const activeTrapRef = useRef<HTMLElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lightboxCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const lightboxOpenerRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    activeTrapRef.current = lightboxOpen ? lightboxRef.current : modalRef.current;
+    if (lightboxOpen) {
+      lightboxOpenerRef.current = document.activeElement as HTMLElement | null;
+      const timer = window.setTimeout(() => lightboxCloseButtonRef.current?.focus(), 20);
+      return () => window.clearTimeout(timer);
+    }
+    const prevLightboxOpener = lightboxOpenerRef.current;
+    if (prevLightboxOpener && document.contains(prevLightboxOpener)) {
+      lightboxOpenerRef.current = null;
+      prevLightboxOpener.focus();
+    }
+  }, [lightboxOpen, study]);
+
+  useModalA11y(Boolean(study), activeTrapRef, closeButtonRef);
 
   useEffect(() => {
     setFocusTab('architecture');
@@ -52,8 +75,6 @@ export function CaseStudyModal({
 
   useEffect(() => {
     if (!study) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (lightboxOpen) {
@@ -83,7 +104,6 @@ export function CaseStudyModal({
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [study, lightboxOpen, gallerySlides.length, onClose, onSelectStudy, prevStudy, nextStudy]);
@@ -123,6 +143,7 @@ export function CaseStudyModal({
 
           {/* Modal Surface (native bottom sheet on mobile, floating Liquid Glass modal on tablet/desktop) */}
           <motion.div
+            ref={modalRef}
             initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: 16, scale: 0.985 }}
@@ -137,7 +158,7 @@ export function CaseStudyModal({
             {/* Top Sticky Modal Bar with Live Reading Progress */}
             <div className="relative flex items-center justify-between gap-4 border-b border-white/[0.1] px-5 sm:px-6 md:px-8 py-4 bg-white/[0.03] backdrop-blur-md">
               <p className="text-xs text-zinc-400 truncate">
-                <span className="font-mono tabular-nums text-zinc-500">
+                <span className="font-mono tabular-nums text-zinc-400">
                   0{currentIndex + 1} / 0{CASE_STUDIES.length}
                 </span>
                 <span aria-hidden="true" className="mx-2">
@@ -155,14 +176,15 @@ export function CaseStudyModal({
               </p>
 
               <div className="flex items-center gap-4 shrink-0">
-                <span className="hidden md:inline font-mono text-[11px] text-zinc-500">
+                <span className="hidden md:inline font-mono text-[11px] text-zinc-400">
                   ← → browse · Esc close
                 </span>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={onClose}
                   aria-label="Close project details"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full liquid-glass-subtle text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full liquid-glass-subtle text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -212,7 +234,7 @@ export function CaseStudyModal({
                             href={study.links.live}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors whitespace-nowrap"
+                            className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                           >
                             <span>Live demo</span>
                             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -223,7 +245,7 @@ export function CaseStudyModal({
                             href={study.links.source}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-10 items-center gap-2 rounded-full liquid-glass-subtle px-4 text-xs font-semibold text-white hover:border-white/30 transition-colors whitespace-nowrap"
+                            className="inline-flex h-11 items-center gap-2 rounded-full liquid-glass-subtle px-4 text-xs font-semibold text-white hover:border-white/30 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                           >
                             <Github className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Source code</span>
@@ -285,23 +307,30 @@ export function CaseStudyModal({
                                   (s) => s.src === activeSlide
                                 );
                                 const capColor = matchedScreen?.topCapColor ?? '#FAF8F5';
+                                const shouldCropTop = matchedScreen?.cropTop !== false;
                                 return (
                                   <div
                                     style={{ backgroundColor: capColor }}
                                     className="flex flex-col h-full aspect-[9/19.2] overflow-hidden rounded-[22px] ring-1 ring-black/10 shadow-[0_20px_40px_-10px_rgba(45,14,4,0.38)] transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                                   >
-                                    <div
-                                      aria-hidden="true"
-                                      style={{ backgroundColor: capColor }}
-                                      className="h-[3.6%] w-full shrink-0"
-                                    />
+                                    {shouldCropTop && (
+                                      <div
+                                        aria-hidden="true"
+                                        style={{ backgroundColor: capColor }}
+                                        className="h-[3.6%] w-full shrink-0"
+                                      />
+                                    )}
                                     <div className="relative flex-1 w-full overflow-hidden">
                                       <img
                                         src={activeSlide}
                                         alt={matchedScreen?.alt ?? study.imageAlt}
                                         referrerPolicy="no-referrer"
                                         onError={() => setImageError(true)}
-                                        className="w-[103.4%] max-w-none -ml-[1.7%] h-[104.8%] -mt-[4.8%] object-cover object-bottom"
+                                        className={
+                                          shouldCropTop
+                                            ? 'w-[103.4%] max-w-none -ml-[1.7%] h-[104.8%] -mt-[4.8%] object-cover object-bottom'
+                                            : 'h-full w-full object-cover object-top'
+                                        }
                                       />
                                     </div>
                                   </div>
@@ -330,7 +359,7 @@ export function CaseStudyModal({
 
                     {gallerySlides.length > 1 && (
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="text-xs text-zinc-500">
+                        <span className="text-xs text-zinc-400">
                           View {activeImageIndex + 1} of {gallerySlides.length}
                         </span>
                         <div className="no-scrollbar inline-flex items-center gap-1 rounded-full liquid-glass-subtle p-1 overflow-x-auto max-w-full">
@@ -342,7 +371,7 @@ export function CaseStudyModal({
                                 setActiveImageIndex(idx);
                                 setImageError(false);
                               }}
-                              className={`rounded-full px-3.5 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                              className={`inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                                 activeImageIndex === idx
                                   ? 'liquid-glass-lens text-white'
                                   : 'text-zinc-400 hover:text-zinc-200'
@@ -387,8 +416,8 @@ export function CaseStudyModal({
                               role="tab"
                               aria-selected={isSelected}
                               onClick={() => setFocusTab(tab.id)}
-                              className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                                isSelected ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
+                              className={`relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
+                                isSelected ? 'text-[#09090B]' : 'text-zinc-400 hover:text-zinc-200'
                               }`}
                             >
                               {isSelected && (
@@ -461,7 +490,7 @@ export function CaseStudyModal({
                         <button
                           type="button"
                           onClick={() => onSelectStudy(prevStudy)}
-                          className="inline-flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                         >
                           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                           <span>{prevStudy.title}</span>
@@ -471,7 +500,7 @@ export function CaseStudyModal({
                         <button
                           type="button"
                           onClick={() => onSelectStudy(nextStudy)}
-                          className="inline-flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                         >
                           <span>{nextStudy.title}</span>
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -485,7 +514,7 @@ export function CaseStudyModal({
                         onClose();
                         onDiscussProject(study.projectInquiryScope);
                       }}
-                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FF551A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#FF6730] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-[#FF551A] px-5 py-2.5 text-sm font-semibold text-[#09090B] hover:bg-[#FF6730] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <span>Discuss a similar project</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -500,6 +529,7 @@ export function CaseStudyModal({
           <AnimatePresence>
             {lightboxOpen && !imageError && (
               <motion.div
+                ref={lightboxRef}
                 role="dialog"
                 aria-modal="true"
                 aria-label={`${study.title} full-screen screenshot viewer`}
@@ -531,10 +561,11 @@ export function CaseStudyModal({
                       {gallerySlides.length > 1 ? '← → switch · Esc close' : 'Esc close'}
                     </span>
                     <button
+                      ref={lightboxCloseButtonRef}
                       type="button"
                       onClick={() => setLightboxOpen(false)}
                       aria-label="Close full-screen screenshot"
-                      className="flex h-8 w-8 items-center justify-center rounded-full liquid-glass-subtle text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
+                      className="flex h-11 w-11 items-center justify-center rounded-full liquid-glass-subtle text-zinc-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A]"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -584,6 +615,7 @@ export function CaseStudyModal({
                           (s) => s.src === activeSlide
                         );
                         const capColor = matchedScreen?.topCapColor ?? '#FAF8F5';
+                        const shouldCropTop = matchedScreen?.cropTop !== false;
                         return (
                           <motion.div
                             key={activeSlide}
@@ -594,17 +626,23 @@ export function CaseStudyModal({
                             style={{ backgroundColor: capColor }}
                             className="flex flex-col h-[78vh] sm:h-[82vh] max-w-[90vw] aspect-[9/19.2] overflow-hidden rounded-[28px] border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
                           >
-                            <div
-                              aria-hidden="true"
-                              style={{ backgroundColor: capColor }}
-                              className="h-[3.6%] w-full shrink-0"
-                            />
+                            {shouldCropTop && (
+                              <div
+                                aria-hidden="true"
+                                style={{ backgroundColor: capColor }}
+                                className="h-[3.6%] w-full shrink-0"
+                              />
+                            )}
                             <div className="relative flex-1 w-full overflow-hidden">
                               <img
                                 src={activeSlide}
                                 alt={matchedScreen?.alt ?? study.imageAlt}
                                 referrerPolicy="no-referrer"
-                                className="w-[103.4%] max-w-none -ml-[1.7%] h-[104.8%] -mt-[4.8%] object-cover object-bottom"
+                                className={
+                                  shouldCropTop
+                                    ? 'w-[103.4%] max-w-none -ml-[1.7%] h-[104.8%] -mt-[4.8%] object-cover object-bottom'
+                                    : 'h-full w-full object-cover object-top'
+                                }
                               />
                             </div>
                           </motion.div>
@@ -654,7 +692,7 @@ export function CaseStudyModal({
                           setActiveImageIndex(idx);
                           setImageError(false);
                         }}
-                        className={`rounded-full px-3.5 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                        className={`inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF551A] ${
                           activeImageIndex === idx
                             ? 'liquid-glass-lens text-white'
                             : 'text-zinc-400 hover:text-zinc-200'
