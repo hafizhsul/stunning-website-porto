@@ -271,6 +271,49 @@ export const CASE_STUDIES: CaseStudy[] = [
     projectInquiryScope: 'Web Application',
   },
   {
+    id: 'kinetik',
+    title: 'Kinetik',
+    client: 'Personal Product',
+    year: '2026',
+    category: 'Frontend',
+    sector: 'WebGL & Spatial Audio',
+    role: 'Frontend & Graphics Engineer',
+    stack: ['React', 'Three.js', 'GLSL / Web Audio'],
+    image: '/assets/hafizh/kinetik.webp',
+    gallery: [
+      '/assets/hafizh/kinetik.webp',
+      '/assets/hafizh/kinetik-2.webp',
+      '/assets/hafizh/kinetik-3.webp',
+    ],
+    imageAlt:
+      'Kinetik interactive 3D WebGL Eclipse Horizon stage with glowing sapphire corona and spatial sound controls',
+    featuredSpan: 'standard',
+    summary:
+      'Interactive 3D audio-reactive WebGL atelier built with custom GLSL vertex/fragment shaders, scroll-choreographed camera keyframes, and live 256-bin Web Audio FFT synthesis.',
+    outcomeHeadline: 'Custom GLSL shaders · 3,396-node 3D particle globe',
+    overview:
+      'Crafted as a real-time WebGL sound and shader studio spanning 6 scroll-choreographed chapters. Visitors can start internal Web Audio synthesis, connect microphone or audio files, sculpt surface displacement and harmonic frequency, and orbit a 3,396-node particle sphere reacting live to 256 FFT bins.',
+    architectureNote:
+      'Built with React 19, TypeScript, and Three.js using custom GLSL shaders (HORIZON_HALO_FRAG, ECLIPSE_CORONA_FRAG, PARTICLE_GLOBE_FRAG, STARFIELD_FRAG), interpolated camera keyframes in choreography.ts, and KinetikAudioEngine FFT uniform binding.',
+    userFocusNote:
+      'Multi-modal interaction across TopBar chapters, BottomControlDock presets (Corona, Nebula, Flare, Lattice), Cinema mode, keyboard orbit/Escape controls, and live 256-bin spectrum monitoring.',
+    highlights: [
+      'Wrote custom GLSL vertex and fragment shaders for an additive-blended eclipse horizon, FBM turbulence sphere, orbital arcs, and 3,396-node harmonic landmass particle globe.',
+      'Built KinetikAudioEngine supporting built-in soundscapes (Sub-Bass Pulse), external mic/file streams, and 256-bin FFT extraction piped directly into GPU uniforms.',
+      'Engineered 6-chapter scroll-interpolated camera choreography paired with TypeScript unit tests (spectrum.test.ts, choreography.test.ts).',
+    ],
+    metrics: [
+      { label: 'Particle Mesh', value: '3,396 3D Nodes' },
+      { label: 'Audio Analysis', value: '256 FFT Bins' },
+      { label: 'Core Stack', value: 'Three.js · GLSL · TS' },
+    ],
+    links: {
+      live: 'https://kinetik-theta-dusky.vercel.app',
+      source: 'https://github.com/hafizhsul/kinetik',
+    },
+    projectInquiryScope: 'Web Application',
+  },
+  {
     id: 'solis-smoothies',
     title: 'Solis Smoothies',
     client: 'Personal Product',
