@@ -299,7 +299,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Multi-modal interaction across TopBar chapters, BottomControlDock presets (Corona, Nebula, Flare, Lattice), Cinema mode, keyboard orbit/Escape controls, and live 256-bin spectrum monitoring.',
     highlights: [
       'Wrote custom GLSL vertex and fragment shaders for an additive-blended eclipse horizon, FBM turbulence sphere, orbital arcs, and 3,396-node harmonic landmass particle globe.',
-      'Built KinetikAudioEngine supporting built-in soundscapes (Sub-Bass Pulse), external mic/file streams, and 256-bin FFT extraction piped directly into GPU uniforms.',
+      'Built KinetikAudioEngine supporting built-in soundscapes (Sub-Bass, Arpeggio, Drone), external mic/file streams, and 256-bin FFT extraction piped directly into GPU uniforms.',
       'Engineered 6-chapter scroll-interpolated camera choreography paired with TypeScript unit tests (spectrum.test.ts, choreography.test.ts).',
     ],
     metrics: [
