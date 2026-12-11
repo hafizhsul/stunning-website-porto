@@ -271,6 +271,48 @@ export const CASE_STUDIES: CaseStudy[] = [
     projectInquiryScope: 'Web Application',
   },
   {
+    id: 'solis-smoothies',
+    title: 'Solis Smoothies',
+    client: 'Personal Product',
+    year: '2026',
+    category: 'Frontend',
+    sector: 'Brand & Storefront',
+    role: 'Frontend Engineer',
+    stack: ['JavaScript', 'CSS', 'Vite'],
+    image: '/assets/hafizh/solis-smoothies.webp',
+    gallery: [
+      '/assets/hafizh/solis-smoothies.webp',
+      '/assets/hafizh/solis-smoothies-2.webp',
+      '/assets/hafizh/solis-smoothies-3.webp',
+    ],
+    imageAlt:
+      'Solis Smoothies Wild Berry storefront stage showing Fraunces display typography and layered floating fruit bottle',
+    featuredSpan: 'standard',
+    summary:
+      'Interactive cold-pressed fruit smoothie storefront featuring 5-layer flavor parallax, non-linear clip-path wipe transitions, and slide-over Shop, Cart, and Join drawers.',
+    outcomeHeadline: '4 kinetic flavor scenes · Zero-framework motion engine',
+    overview:
+      'Built as a craft brand showcase and storefront for sun-pressed smoothies (Wild Berry, Orchard Kiwi, Honey Banana, and Ruby Strawberry). Every scene scales fluidly from a 1440x900 virtual stage while pairing editorial Fraunces display typography with responsive commerce drawers.',
+    architectureNote:
+      'Engineered in vanilla JavaScript and viewport-scaled CSS custom properties (--u, --fy, --n) using lookup-table clip-path inset wipes, sprite-sheet cropping, and TypeScript unit tests (blendyMath.test.ts) under Vite.',
+    userFocusNote:
+      'Choreographed navigation across flavor tabs, sliding underline indicator, keyboard controls (Arrow keys and Escape), pointer swipe gestures, and slide-over Shop/Cart/Join drawers.',
+    highlights: [
+      'Implemented 5 independent parallax depth layers across backdrop typography, shadow wells, bottles, floating fruit slices, and corner accents.',
+      'Built a non-linear 16-point clip-path transition curve and canvas-measured display typography scaling across desktop and mobile viewports.',
+      'Created interactive Shop (6-bottle pack / 12-bottle case pricing + nutrition specs), Cart quantity controls, and Join newsletter drawers.',
+    ],
+    metrics: [
+      { label: 'Flavor Scenes', value: '4 Kinetic Slides' },
+      { label: 'Core Stack', value: 'JS · CSS · Vite' },
+      { label: 'Storefront UI', value: 'Shop · Cart · Join' },
+    ],
+    links: {
+      source: 'https://github.com/hafizhsul/solis-smoothies',
+    },
+    projectInquiryScope: 'Web Application',
+  },
+  {
     id: 'intervalfit',
     title: 'IntervalFit',
     client: 'Personal Product',
