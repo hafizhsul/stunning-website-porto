@@ -212,64 +212,35 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Personal Finance',
     role: 'Mobile Engineer & UI Designer',
     stack: ['React Native', 'Expo', 'TypeScript'],
-    image: '/assets/hafizh/saku-1.webp',
+    image: '/assets/hafizh/saku-live.webp',
     gallery: [
-      '/assets/hafizh/saku-1.webp',
-      '/assets/hafizh/saku-2.webp',
-      '/assets/hafizh/saku-3.webp',
-      '/assets/hafizh/saku-4.webp',
+      '/assets/hafizh/saku-live.webp',
+      '/assets/hafizh/saku-live-2.webp',
     ],
-    floatingShowcase: {
-      gradient: 'linear-gradient(128deg, #D1FAE5 0%, #34D399 48%, #047857 100%)',
-      screens: [
-        {
-          src: '/assets/hafizh/saku-1.webp',
-          alt: 'Saku home overview screen showing monthly balance and recent transactions',
-          topCapColor: '#F7FAF8',
-          cropTop: false,
-        },
-        {
-          src: '/assets/hafizh/saku-2.webp',
-          alt: 'Saku transaction history list with income and expense totals',
-          topCapColor: '#F7FAF8',
-          cropTop: false,
-        },
-        {
-          src: '/assets/hafizh/saku-3.webp',
-          alt: 'Saku analytics chart tracking 7-day spending against average target',
-          topCapColor: '#F7FAF8',
-          cropTop: false,
-        },
-        {
-          src: '/assets/hafizh/saku-4.webp',
-          alt: 'Saku budget allocation sheet for dividing monthly categories',
-          topCapColor: '#767978',
-          cropTop: false,
-        },
-      ],
-    },
-    imageAlt: 'Saku personal finance app showcased across four real floating mobile screenshots',
+    imageAlt:
+      'Saku Finansial landing showcase and interactive browser simulator with twin mobile preview screens',
     featuredSpan: 'wide',
     summary:
-      'Calm personal finance tracker for recording income & expenses, monthly budgets, and automatic recurring transactions, built offline-first so data stays private on device.',
-    outcomeHeadline: 'Offline-first privacy with automated recurring ledger',
+      'Offline-first personal finance tracker for recording Rupiah income & expenses, monthly budgets, and recurring bills, paired with an interactive browser simulator live on Vercel.',
+    outcomeHeadline: 'Offline-first privacy · Live browser simulator on Vercel',
     overview:
-      'Many personal budgeting apps overwhelm users with cloud sign-ups, ads, and cluttered financial charts. Saku was designed as a calm, frictionless daily ledger built with React Native, Expo, and TypeScript.',
+      'Many personal budgeting apps overwhelm users with cloud sign-ups, ads, and cluttered financial charts. Saku was designed as a calm daily ledger built with React Native, Expo, and TypeScript, alongside a full React web companion & interactive phone simulator so visitors can test every screen directly in the browser.',
     architectureNote:
-      'Local-first storage architecture with zero mandatory backend sync, instant transaction entry, and scheduled recurring rules that execute reliably offline.',
+      'Local-first storage architecture on mobile (React Native / Expo) paired with a React + TypeScript web simulator persisted in localStorage and verified with unit tests (finance.test.ts).',
     userFocusNote:
-      'Clean hierarchy across Home, History, Analytics, Budget Allocation, and Quick-Add flows designed for daily 10-second expense logging.',
+      'Clean hierarchy across Beranda, Riwayat, Analisis, Profil, and Quick-Add flows designed for daily 10-second expense logging, testable immediately in the browser simulator.',
     highlights: [
       'Designed and built complete multi-screen budgeting flows: overview, history, analytics, budget allocation, and transaction detail views.',
       'Engineered automatic recurring income and expense scheduling directly on-device without requiring an external account.',
-      'Maintained strict TypeScript safety across Expo navigation, local persistence, and category breakdown calculations.',
+      'Shipped an interactive web companion and localStorage-persisted phone simulator live on Vercel so recruiters can test all 4 app screens without an emulator.',
     ],
     metrics: [
       { label: 'Architecture', value: '100% Offline-First' },
       { label: 'Core Stack', value: 'React Native · Expo' },
-      { label: 'Release', value: 'Open Source (2026)' },
+      { label: 'Interactive Demo', value: 'Live on Vercel' },
     ],
     links: {
+      live: 'https://saku-live.vercel.app',
       source: 'https://github.com/hafizhsul/saku',
     },
     projectInquiryScope: 'Mobile App Development',
