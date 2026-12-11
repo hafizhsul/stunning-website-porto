@@ -1,6 +1,6 @@
 import sakuFloatingPreview from '../assets/images/saku_floating_ui_1796910050181.jpg';
-import intervalfitFloatingPreview from '../assets/images/intervalfit_floating_ui_1796910034967.jpg';
 import stuntzillaFloatingPreview from '../assets/images/stuntzilla_floating_ui_1796910040712.jpg';
+import type { ShowcaseScreen } from '../components/FloatingMobileShowcase';
 
 export type ProjectCategory = 'All Work' | 'Mobile' | 'Frontend' | 'Full-stack';
 
@@ -35,6 +35,10 @@ export interface CaseStudy {
   image: string;
   gallery: string[];
   imageAlt: string;
+  floatingShowcase?: {
+    gradient: string;
+    screens: ShowcaseScreen[];
+  };
   featuredSpan: 'wide' | 'standard';
   summary: string;
   outcomeHeadline: string;
@@ -144,9 +148,9 @@ export const IMPACT_METRICS: ImpactMetric[] = [
     context: 'Politeknik Negeri Madiun · D3 Teknologi Informasi · MSIB Batch 6',
   },
   {
-    value: '5 Roles',
+    value: '6 Roles',
     label: 'Engineering & field ops',
-    context: 'PT INKA, Kominfo Ngawi, Bangkit Academy, Eforel, CV Pramita',
+    context: 'Independent, CV Pramita, Eforel, Bangkit Academy, Kominfo Ngawi, PT INKA',
   },
 ];
 
@@ -273,9 +277,35 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Fitness & Health',
     role: 'Flutter Developer',
     stack: ['Flutter', 'Dart'],
-    image: intervalfitFloatingPreview,
-    gallery: [intervalfitFloatingPreview],
-    imageAlt: 'IntervalFit workout timer app showcased across four floating frameless UI screens on a vermilion gradient',
+    image: '/assets/aistudio/Screenshot_1787474338_039ddeeb.webp',
+    gallery: [
+      '/assets/aistudio/Screenshot_1787474262_53272919.webp',
+      '/assets/aistudio/Screenshot_1787474338_039ddeeb.webp',
+      '/assets/aistudio/Screenshot_1787474329_093c8001.webp',
+      '/assets/aistudio/Screenshot_1787474349_3e83e73c.webp',
+    ],
+    floatingShowcase: {
+      gradient: 'linear-gradient(128deg, #FFE4D4 0%, #FFB085 48%, #F25A24 100%)',
+      screens: [
+        {
+          src: '/assets/aistudio/Screenshot_1787474262_53272919.webp',
+          alt: 'IntervalFit home screen with workout session presets',
+        },
+        {
+          src: '/assets/aistudio/Screenshot_1787474338_039ddeeb.webp',
+          alt: 'IntervalFit active circular 02:57 workout timer screen',
+        },
+        {
+          src: '/assets/aistudio/Screenshot_1787474329_093c8001.webp',
+          alt: 'IntervalFit session overview bottom sheet before starting',
+        },
+        {
+          src: '/assets/aistudio/Screenshot_1787474349_3e83e73c.webp',
+          alt: 'IntervalFit session complete summary modal',
+        },
+      ],
+    },
+    imageAlt: 'IntervalFit Flutter app showcased across four real floating mobile screenshots',
     featuredSpan: 'standard',
     summary:
       'Quick-setup interval timer designed for high legibility mid-workout, featuring automatic voice countdown cues for completely hands-free training sessions.',
@@ -418,16 +448,28 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
   {
+    period: 'Jul 2025 – Present',
+    role: 'Fullstack Developer',
+    company: 'Independent / Freelance',
+    location: 'East Java, Indonesia · Remote',
+    points: [
+      'Design and build end-to-end web applications, mobile apps, and developer tools using React, TypeScript, Laravel, Flutter, and React Native (Expo).',
+      'Shipped independent products including Saku (offline-first personal finance tracker), Router Watch (live AI API gateway directory), and IntervalFit (hands-free workout timer).',
+      'Deliver responsive interfaces, clean system architecture, and reliable full-stack integrations tailored to real-world workflows.',
+    ],
+    tags: ['Full-Stack', 'Web & Mobile', 'TypeScript'],
+  },
+  {
     period: 'Dec 2024 – Jul 2025',
-    role: 'Logistics Staff',
+    role: 'IT & Logistics Staff',
     company: 'CV Pramita Adhipramana',
     location: 'Berau, East Kalimantan',
     points: [
+      'Provided on-site IT support including troubleshooting field office computers, printers, and daily network issues.',
       'Handled procurement, recording, and distribution of materials for two PT. Marina Bara Lestari construction projects in Segah District, Berau Regency.',
       'Monitored equipment and material availability alongside field teams and management for timely logistics reporting.',
-      'Provided on-site IT support including troubleshooting field office computers, printers, and daily network issues.',
     ],
-    tags: ['Logistics', 'IT Support', 'Team Coordination'],
+    tags: ['IT Support', 'Logistics', 'Team Coordination'],
   },
   {
     period: 'May – Sep 2024',

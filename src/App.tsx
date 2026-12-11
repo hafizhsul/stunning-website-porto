@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import {
+  MotionConfig,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -20,6 +26,47 @@ import {
 } from './data/portfolioData';
 
 const SECTION_IDS = ['home', 'about', 'work', 'experience'];
+
+function AmbientGlowBackdrop() {
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+
+  const leftOrbY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const leftOrbX = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const rightOrbY = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  const rightOrbX = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const bottomOrbY = useTransform(scrollYProgress, [0, 1], [0, -110]);
+  const bottomOrbScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden print:hidden"
+    >
+      <motion.div
+        className="absolute top-[28%] -left-[12%] h-[520px] w-[520px] rounded-full opacity-[0.14] blur-[140px] will-change-transform"
+        style={{
+          ...(prefersReducedMotion ? {} : { y: leftOrbY, x: leftOrbX }),
+          background: 'radial-gradient(circle, #FF551A 0%, rgba(255, 85, 26, 0) 70%)',
+        }}
+      />
+      <motion.div
+        className="absolute top-[62%] -right-[10%] h-[560px] w-[560px] rounded-full opacity-[0.11] blur-[150px] will-change-transform"
+        style={{
+          ...(prefersReducedMotion ? {} : { y: rightOrbY, x: rightOrbX }),
+          background: 'radial-gradient(circle, #EA2802 0%, rgba(234, 40, 2, 0) 72%)',
+        }}
+      />
+      <motion.div
+        className="absolute bottom-[-12%] left-[25%] h-[420px] w-[620px] rounded-full opacity-[0.09] blur-[140px] will-change-transform"
+        style={{
+          ...(prefersReducedMotion ? {} : { y: bottomOrbY, scale: bottomOrbScale }),
+          background: 'radial-gradient(circle, #FF6B35 0%, rgba(255, 107, 53, 0) 72%)',
+        }}
+      />
+    </div>
+  );
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -153,30 +200,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[#07070A] text-[#F4F4F5] print:bg-white print:text-black">
-        {/* Clean Obsidian Backdrop with Soft Ambient Glow Pools for Liquid Glass Refraction */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 overflow-hidden print:hidden"
-        >
-          <div
-            className="absolute top-[28%] -left-[12%] h-[520px] w-[520px] rounded-full opacity-[0.14] blur-[140px]"
-            style={{
-              background: 'radial-gradient(circle, #FF551A 0%, rgba(255, 85, 26, 0) 70%)',
-            }}
-          />
-          <div
-            className="absolute top-[62%] -right-[10%] h-[560px] w-[560px] rounded-full opacity-[0.11] blur-[150px]"
-            style={{
-              background: 'radial-gradient(circle, #EA2802 0%, rgba(234, 40, 2, 0) 72%)',
-            }}
-          />
-          <div
-            className="absolute bottom-[-12%] left-[25%] h-[420px] w-[620px] rounded-full opacity-[0.09] blur-[140px]"
-            style={{
-              background: 'radial-gradient(circle, #FF6B35 0%, rgba(255, 107, 53, 0) 72%)',
-            }}
-          />
-        </div>
+        {/* Clean Obsidian Backdrop with Scroll-Drifting Ambient Glow Pools for Liquid Glass Refraction */}
+        <AmbientGlowBackdrop />
 
         <div className={resumeOpen ? 'print:hidden' : undefined}>
           <Navbar activeSection={activeSection} onOpenContact={handleOpenContact} />

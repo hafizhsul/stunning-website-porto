@@ -33,8 +33,12 @@ export function HeroSection({ onSelectDiscipline }: HeroSectionProps) {
     target: heroStageRef,
     offset: ['start start', 'end start'],
   });
+  const scrollGlowY = useTransform(scrollYProgress, [0, 1], [0, 26]);
+  const scrollGlowScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   const scrollPortraitY = useTransform(scrollYProgress, [0, 1], [0, 48]);
   const scrollPortraitScale = useTransform(scrollYProgress, [0, 1], [1.01, 1.07]);
+  const scrollForegroundY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const scrollForegroundOpacity = useTransform(scrollYProgress, [0, 0.45, 1], [1, 1, 0.35]);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (prefersReducedMotion || event.pointerType === 'touch') return;
@@ -73,10 +77,11 @@ export function HeroSection({ onSelectDiscipline }: HeroSectionProps) {
         />
 
         {/* Warm Left Amber Glow + Deep Lower Crimson Depth matching the Photo's Corner Falloff */}
-        <div
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 will-change-transform"
           style={{
+            ...(prefersReducedMotion ? {} : { y: scrollGlowY, scale: scrollGlowScale }),
             background:
               'radial-gradient(ellipse 58% 68% at 14% 52%, rgba(255, 118, 12, 0.55) 0%, rgba(255, 118, 12, 0) 70%), radial-gradient(ellipse 62% 70% at 92% 16%, rgba(241, 1, 14, 0.65) 0%, rgba(241, 1, 14, 0) 68%), radial-gradient(ellipse 70% 55% at 88% 96%, rgba(140, 12, 12, 0.72) 0%, rgba(140, 12, 12, 0) 70%), radial-gradient(ellipse 60% 50% at 10% 98%, rgba(160, 38, 4, 0.6) 0%, rgba(160, 38, 4, 0) 70%)',
           }}
@@ -121,7 +126,14 @@ export function HeroSection({ onSelectDiscipline }: HeroSectionProps) {
         />
 
         {/* Minimal Hero Foreground Content (balanced 2-column split from tablet md+ upward) */}
-        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-6 md:px-10 pt-52 sm:pt-44 md:pt-32 lg:pt-36 pb-8 sm:pb-10 md:pb-12">
+        <motion.div
+          style={
+            prefersReducedMotion
+              ? undefined
+              : { y: scrollForegroundY, opacity: scrollForegroundOpacity }
+          }
+          className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-6 md:px-10 pt-52 sm:pt-44 md:pt-32 lg:pt-36 pb-8 sm:pb-10 md:pb-12 will-change-transform"
+        >
           <div className="grid grid-cols-1 md:grid-cols-12 items-end gap-6 sm:gap-8 pb-10 sm:pb-14 md:pb-20 lg:pb-24">
             {/* Left Dominant Editorial Anchor */}
             <motion.div
@@ -179,7 +191,7 @@ export function HeroSection({ onSelectDiscipline }: HeroSectionProps) {
               </button>
             ))}
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Minimal Organizations Strip */}

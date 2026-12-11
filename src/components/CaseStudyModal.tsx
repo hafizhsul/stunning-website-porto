@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, Maximize2, X } from 'lucide-react';
 import { CASE_STUDIES, type CaseStudy } from '../data/portfolioData';
+import { FloatingMobileShowcase } from './FloatingMobileShowcase';
 
 interface CaseStudyModalProps {
   study: CaseStudy | null;
@@ -43,6 +44,12 @@ export function CaseStudyModal({
   const nextStudy =
     currentIndex >= 0 ? CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length] : null;
 
+  const gallerySlides = study
+    ? study.floatingShowcase
+      ? ['__showcase__', ...study.gallery]
+      : study.gallery
+    : [];
+
   useEffect(() => {
     if (!study) return;
     const prevOverflow = document.body.style.overflow;
@@ -53,13 +60,13 @@ export function CaseStudyModal({
         if (event.key === 'Escape') {
           event.preventDefault();
           setLightboxOpen(false);
-        } else if (event.key === 'ArrowLeft' && study.gallery.length > 1) {
+        } else if (event.key === 'ArrowLeft' && gallerySlides.length > 1) {
           event.preventDefault();
-          setActiveImageIndex((prev) => (prev - 1 + study.gallery.length) % study.gallery.length);
+          setActiveImageIndex((prev) => (prev - 1 + gallerySlides.length) % gallerySlides.length);
           setImageError(false);
-        } else if (event.key === 'ArrowRight' && study.gallery.length > 1) {
+        } else if (event.key === 'ArrowRight' && gallerySlides.length > 1) {
           event.preventDefault();
-          setActiveImageIndex((prev) => (prev + 1) % study.gallery.length);
+          setActiveImageIndex((prev) => (prev + 1) % gallerySlides.length);
           setImageError(false);
         }
         return;
@@ -79,7 +86,7 @@ export function CaseStudyModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [study, lightboxOpen, onClose, onSelectStudy, prevStudy, nextStudy]);
+  }, [study, lightboxOpen, gallerySlides.length, onClose, onSelectStudy, prevStudy, nextStudy]);
 
   const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
     const el = event.currentTarget;
@@ -91,7 +98,9 @@ export function CaseStudyModal({
     setReadProgress(Math.min(1, Math.max(0, el.scrollTop / maxScroll)));
   };
 
-  const activeImageSrc = study?.gallery[activeImageIndex] ?? study?.image ?? '';
+  const activeSlide = gallerySlides[activeImageIndex] ?? study?.image ?? '';
+  const isShowcaseSlide = activeSlide === '__showcase__' && Boolean(study?.floatingShowcase);
+  const isPortraitMobileSlide = !isShowcaseSlide && Boolean(study?.floatingShowcase);
 
   return (
     <AnimatePresence>
@@ -259,16 +268,39 @@ export function CaseStudyModal({
                           aria-label={`Expand ${study.title} screenshot`}
                           className="group relative block h-full w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF551A]"
                         >
-                          <img
-                            src={activeImageSrc}
-                            alt={study.imageAlt}
-                            referrerPolicy="no-referrer"
-                            onError={() => setImageError(true)}
-                            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.015]"
-                          />
+                          {isShowcaseSlide && study.floatingShowcase ? (
+                            <FloatingMobileShowcase
+                              gradient={study.floatingShowcase.gradient}
+                              screens={study.floatingShowcase.screens}
+                              className="transition-transform duration-300 ease-out group-hover:scale-[1.015]"
+                            />
+                          ) : isPortraitMobileSlide && study.floatingShowcase ? (
+                            <div
+                              style={{ background: study.floatingShowcase.gradient }}
+                              className="flex h-full w-full items-center justify-center p-4 sm:p-6"
+                            >
+                              <div className="h-full aspect-[9/19.5] overflow-hidden rounded-[20px] bg-[#FBF8F4] ring-1 ring-black/10 shadow-[0_20px_40px_-10px_rgba(45,14,4,0.38)] transition-transform duration-300 ease-out group-hover:scale-[1.02]">
+                                <img
+                                  src={activeSlide}
+                                  alt={study.imageAlt}
+                                  referrerPolicy="no-referrer"
+                                  onError={() => setImageError(true)}
+                                  className="h-full w-full object-cover scale-[1.035]"
+                                />
+                              </div>
+                            </div>
+                          ) : (
+                            <img
+                              src={activeSlide}
+                              alt={study.imageAlt}
+                              referrerPolicy="no-referrer"
+                              onError={() => setImageError(true)}
+                              className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.015]"
+                            />
+                          )}
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full liquid-glass-nav px-3 py-1.5 text-[11px] font-medium text-white/95 opacity-90 sm:opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                            className="pointer-events-none absolute right-3.5 bottom-3.5 z-40 inline-flex items-center gap-1.5 rounded-full liquid-glass-nav px-3 py-1.5 text-[11px] font-medium text-white/95 opacity-90 sm:opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
                           >
                             <Maximize2 className="h-3.5 w-3.5 text-[#FF6B35]" />
                             <span>Expand</span>
@@ -277,27 +309,27 @@ export function CaseStudyModal({
                       )}
                     </div>
 
-                    {study.gallery.length > 1 && (
-                      <div className="flex items-center justify-between gap-4">
+                    {gallerySlides.length > 1 && (
+                      <div className="flex flex-wrap items-center justify-between gap-3">
                         <span className="text-xs text-zinc-500">
-                          Screenshot {activeImageIndex + 1} of {study.gallery.length}
+                          View {activeImageIndex + 1} of {gallerySlides.length}
                         </span>
-                        <div className="inline-flex items-center gap-1 rounded-full liquid-glass-subtle p-1">
-                          {study.gallery.map((imgUrl, idx) => (
+                        <div className="no-scrollbar inline-flex items-center gap-1 rounded-full liquid-glass-subtle p-1 overflow-x-auto max-w-full">
+                          {gallerySlides.map((slideKey, idx) => (
                             <button
-                              key={imgUrl}
+                              key={slideKey}
                               type="button"
                               onClick={() => {
                                 setActiveImageIndex(idx);
                                 setImageError(false);
                               }}
-                              className={`rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                              className={`rounded-full px-3.5 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                                 activeImageIndex === idx
                                   ? 'liquid-glass-lens text-white'
                                   : 'text-zinc-400 hover:text-zinc-200'
                               }`}
                             >
-                              View 0{idx + 1}
+                              {slideKey === '__showcase__' ? 'Overview' : `0${idx + (study.floatingShowcase ? 0 : 1)}`}
                             </button>
                           ))}
                         </div>
@@ -468,16 +500,16 @@ export function CaseStudyModal({
                     <span className="font-display text-xs sm:text-sm font-semibold text-white truncate">
                       {study.title}
                     </span>
-                    {study.gallery.length > 1 && (
+                    {gallerySlides.length > 1 && (
                       <span className="font-mono text-[11px] tabular-nums text-zinc-400 shrink-0">
-                        0{activeImageIndex + 1} / 0{study.gallery.length}
+                        0{activeImageIndex + 1} / 0{gallerySlides.length}
                       </span>
                     )}
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
                     <span className="hidden md:inline font-mono text-[11px] text-zinc-400">
-                      {study.gallery.length > 1 ? '← → switch · Esc close' : 'Esc close'}
+                      {gallerySlides.length > 1 ? '← → switch · Esc close' : 'Esc close'}
                     </span>
                     <button
                       type="button"
@@ -495,12 +527,12 @@ export function CaseStudyModal({
                   onClick={(event) => event.stopPropagation()}
                   className="relative flex items-center justify-center max-w-full"
                 >
-                  {study.gallery.length > 1 && (
+                  {gallerySlides.length > 1 && (
                     <button
                       type="button"
                       onClick={() => {
                         setActiveImageIndex(
-                          (prev) => (prev - 1 + study.gallery.length) % study.gallery.length
+                          (prev) => (prev - 1 + gallerySlides.length) % gallerySlides.length
                         );
                         setImageError(false);
                       }}
@@ -512,24 +544,56 @@ export function CaseStudyModal({
                   )}
 
                   <AnimatePresence mode="wait">
-                    <motion.img
-                      key={activeImageSrc}
-                      src={activeImageSrc}
-                      alt={study.imageAlt}
-                      referrerPolicy="no-referrer"
-                      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.965 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.975 }}
-                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="max-h-[78vh] sm:max-h-[82vh] max-w-[92vw] sm:max-w-[82vw] w-auto h-auto object-contain rounded-2xl border border-white/15 bg-black/60 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
-                    />
+                    {isShowcaseSlide && study.floatingShowcase ? (
+                      <motion.div
+                        key="__showcase__"
+                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.965 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.975 }}
+                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        className="w-[90vw] sm:w-[80vw] max-w-[1040px] aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+                      >
+                        <FloatingMobileShowcase
+                          gradient={study.floatingShowcase.gradient}
+                          screens={study.floatingShowcase.screens}
+                        />
+                      </motion.div>
+                    ) : isPortraitMobileSlide ? (
+                      <motion.div
+                        key={activeSlide}
+                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.965 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.975 }}
+                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        className="h-[78vh] sm:h-[82vh] max-w-[90vw] aspect-[9/19.5] overflow-hidden rounded-[28px] border border-white/15 bg-[#FBF8F4] shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+                      >
+                        <img
+                          src={activeSlide}
+                          alt={study.imageAlt}
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover scale-[1.035]"
+                        />
+                      </motion.div>
+                    ) : (
+                      <motion.img
+                        key={activeSlide}
+                        src={activeSlide}
+                        alt={study.imageAlt}
+                        referrerPolicy="no-referrer"
+                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.965 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.975 }}
+                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        className="max-h-[78vh] sm:max-h-[82vh] max-w-[92vw] sm:max-w-[82vw] w-auto h-auto object-contain rounded-2xl border border-white/15 bg-black/60 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+                      />
+                    )}
                   </AnimatePresence>
 
-                  {study.gallery.length > 1 && (
+                  {gallerySlides.length > 1 && (
                     <button
                       type="button"
                       onClick={() => {
-                        setActiveImageIndex((prev) => (prev + 1) % study.gallery.length);
+                        setActiveImageIndex((prev) => (prev + 1) % gallerySlides.length);
                         setImageError(false);
                       }}
                       aria-label="Next screenshot"
@@ -541,26 +605,26 @@ export function CaseStudyModal({
                 </div>
 
                 {/* Compact Bottom Gallery Switcher when multiple screenshots exist */}
-                {study.gallery.length > 1 && (
+                {gallerySlides.length > 1 && (
                   <div
                     onClick={(event) => event.stopPropagation()}
                     className="pointer-events-auto absolute bottom-5 sm:bottom-7 inline-flex items-center gap-1 rounded-full liquid-glass-nav p-1.5"
                   >
-                    {study.gallery.map((imgUrl, idx) => (
+                    {gallerySlides.map((slideKey, idx) => (
                       <button
-                        key={imgUrl}
+                        key={slideKey}
                         type="button"
                         onClick={() => {
                           setActiveImageIndex(idx);
                           setImageError(false);
                         }}
-                        className={`rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                        className={`rounded-full px-3.5 py-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                           activeImageIndex === idx
                             ? 'liquid-glass-lens text-white'
                             : 'text-zinc-400 hover:text-zinc-200'
                         }`}
                       >
-                        View 0{idx + 1}
+                        {slideKey === '__showcase__' ? 'Overview' : `0${idx + (study.floatingShowcase ? 0 : 1)}`}
                       </button>
                     ))}
                   </div>
