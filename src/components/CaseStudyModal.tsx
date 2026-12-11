@@ -271,6 +271,7 @@ export function CaseStudyModal({
                           {isShowcaseSlide && study.floatingShowcase ? (
                             <FloatingMobileShowcase
                               gradient={study.floatingShowcase.gradient}
+                              splash={study.floatingShowcase.splash}
                               screens={study.floatingShowcase.screens}
                               className="transition-transform duration-300 ease-out group-hover:scale-[1.015]"
                             />
@@ -279,15 +280,33 @@ export function CaseStudyModal({
                               style={{ background: study.floatingShowcase.gradient }}
                               className="flex h-full w-full items-center justify-center p-4 sm:p-6"
                             >
-                              <div className="h-full aspect-[9/19.5] overflow-hidden rounded-[20px] bg-[#FBF8F4] ring-1 ring-black/10 shadow-[0_20px_40px_-10px_rgba(45,14,4,0.38)] transition-transform duration-300 ease-out group-hover:scale-[1.02]">
-                                <img
-                                  src={activeSlide}
-                                  alt={study.imageAlt}
-                                  referrerPolicy="no-referrer"
-                                  onError={() => setImageError(true)}
-                                  className="h-full w-full object-cover scale-[1.035]"
-                                />
-                              </div>
+                              {(() => {
+                                const matchedScreen = study.floatingShowcase.screens.find(
+                                  (s) => s.src === activeSlide
+                                );
+                                const capColor = matchedScreen?.topCapColor ?? '#FAF8F5';
+                                return (
+                                  <div
+                                    style={{ backgroundColor: capColor }}
+                                    className="flex flex-col h-full aspect-[9/19.2] overflow-hidden rounded-[22px] ring-1 ring-black/10 shadow-[0_20px_40px_-10px_rgba(45,14,4,0.38)] transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                                  >
+                                    <div
+                                      aria-hidden="true"
+                                      style={{ backgroundColor: capColor }}
+                                      className="h-[3.6%] w-full shrink-0"
+                                    />
+                                    <div className="relative flex-1 w-full overflow-hidden">
+                                      <img
+                                        src={activeSlide}
+                                        alt={matchedScreen?.alt ?? study.imageAlt}
+                                        referrerPolicy="no-referrer"
+                                        onError={() => setImageError(true)}
+                                        className="w-[103.4%] max-w-none -ml-[1.7%] h-[104.8%] -mt-[4.8%] object-cover object-bottom"
+                                      />
+                                    </div>
+                                  </div>
+                                );
+                              })()}
                             </div>
                           ) : (
                             <img
@@ -555,25 +574,42 @@ export function CaseStudyModal({
                       >
                         <FloatingMobileShowcase
                           gradient={study.floatingShowcase.gradient}
+                          splash={study.floatingShowcase.splash}
                           screens={study.floatingShowcase.screens}
                         />
                       </motion.div>
-                    ) : isPortraitMobileSlide ? (
-                      <motion.div
-                        key={activeSlide}
-                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.965 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.975 }}
-                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="h-[78vh] sm:h-[82vh] max-w-[90vw] aspect-[9/19.5] overflow-hidden rounded-[28px] border border-white/15 bg-[#FBF8F4] shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
-                      >
-                        <img
-                          src={activeSlide}
-                          alt={study.imageAlt}
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover scale-[1.035]"
-                        />
-                      </motion.div>
+                    ) : isPortraitMobileSlide && study.floatingShowcase ? (
+                      (() => {
+                        const matchedScreen = study.floatingShowcase.screens.find(
+                          (s) => s.src === activeSlide
+                        );
+                        const capColor = matchedScreen?.topCapColor ?? '#FAF8F5';
+                        return (
+                          <motion.div
+                            key={activeSlide}
+                            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.965 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.975 }}
+                            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                            style={{ backgroundColor: capColor }}
+                            className="flex flex-col h-[78vh] sm:h-[82vh] max-w-[90vw] aspect-[9/19.2] overflow-hidden rounded-[28px] border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+                          >
+                            <div
+                              aria-hidden="true"
+                              style={{ backgroundColor: capColor }}
+                              className="h-[3.6%] w-full shrink-0"
+                            />
+                            <div className="relative flex-1 w-full overflow-hidden">
+                              <img
+                                src={activeSlide}
+                                alt={matchedScreen?.alt ?? study.imageAlt}
+                                referrerPolicy="no-referrer"
+                                className="w-[103.4%] max-w-none -ml-[1.7%] h-[104.8%] -mt-[4.8%] object-cover object-bottom"
+                              />
+                            </div>
+                          </motion.div>
+                        );
+                      })()
                     ) : (
                       <motion.img
                         key={activeSlide}

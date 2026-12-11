@@ -1,11 +1,5 @@
-import { useRef, useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'motion/react';
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import {
   CASE_STUDIES,
@@ -30,6 +24,7 @@ function ProjectImage({ study }: { study: CaseStudy }) {
     return (
       <FloatingMobileShowcase
         gradient={study.floatingShowcase.gradient}
+        splash={study.floatingShowcase.splash}
         screens={study.floatingShowcase.screens}
         className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
       />
@@ -67,12 +62,6 @@ function GlassProjectCard({
   onOpenCaseStudy: (study: CaseStudy) => void;
 }) {
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
-  const cardRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ['start end', 'end start'],
-  });
-  const imageParallaxY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (prefersReducedMotion || event.pointerType === 'touch') return;
@@ -84,7 +73,6 @@ function GlassProjectCard({
 
   return (
     <motion.article
-      ref={cardRef}
       initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
@@ -120,12 +108,7 @@ function GlassProjectCard({
         className="relative z-10 flex h-full w-full flex-col text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FF551A] rounded-3xl"
       >
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#09090D]">
-          <motion.div
-            style={prefersReducedMotion ? undefined : { y: imageParallaxY }}
-            className="h-[112%] w-full -mt-[6%] will-change-transform"
-          >
-            <ProjectImage study={study} />
-          </motion.div>
+          <ProjectImage study={study} />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B10]/65 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-25"

@@ -1,6 +1,6 @@
 import sakuFloatingPreview from '../assets/images/saku_floating_ui_1796910050181.jpg';
 import stuntzillaFloatingPreview from '../assets/images/stuntzilla_floating_ui_1796910040712.jpg';
-import type { ShowcaseScreen } from '../components/FloatingMobileShowcase';
+import type { ShowcaseScreen, ShowcaseSplash } from '../components/FloatingMobileShowcase';
 
 export type ProjectCategory = 'All Work' | 'Mobile' | 'Frontend' | 'Full-stack';
 
@@ -37,6 +37,7 @@ export interface CaseStudy {
   imageAlt: string;
   floatingShowcase?: {
     gradient: string;
+    splash?: ShowcaseSplash;
     screens: ShowcaseScreen[];
   };
   featuredSpan: 'wide' | 'standard';
@@ -285,23 +286,33 @@ export const CASE_STUDIES: CaseStudy[] = [
       '/assets/hafizh/intervalfit-4.webp',
     ],
     floatingShowcase: {
-      gradient: 'linear-gradient(128deg, #FFE4D4 0%, #FFB085 48%, #F25A24 100%)',
+      gradient: 'linear-gradient(125deg, #FFDCC7 0%, #FF935E 52%, #E84B18 100%)',
+      splash: {
+        title: 'Interval Fit',
+        background: '#040507',
+        imageSrc: '/assets/aistudio/WhatsApp_Image_2026-08-03_at_12.58.09_1146f866.jpeg',
+        imageAlt: 'IntervalFit app splash screen showing logo and tagline',
+      },
       screens: [
         {
           src: '/assets/hafizh/intervalfit-1.webp',
           alt: 'IntervalFit home screen with workout session presets',
+          topCapColor: '#FAF8F5',
         },
         {
           src: '/assets/hafizh/intervalfit-2.webp',
           alt: 'IntervalFit active circular 02:57 workout timer screen',
+          topCapColor: '#FAF8F5',
         },
         {
           src: '/assets/hafizh/intervalfit-3.webp',
           alt: 'IntervalFit session overview bottom sheet before starting',
+          topCapColor: '#8B8986',
         },
         {
           src: '/assets/hafizh/intervalfit-4.webp',
           alt: 'IntervalFit session complete summary modal',
+          topCapColor: '#767471',
         },
       ],
     },
