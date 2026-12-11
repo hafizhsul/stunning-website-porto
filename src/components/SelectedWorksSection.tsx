@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import {
   CASE_STUDIES,
@@ -61,14 +68,37 @@ function GlassProjectCard({
   prefersReducedMotion: boolean | null;
   onOpenCaseStudy: (study: CaseStudy) => void;
 }) {
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rotateX = useSpring(rawRotateX, { stiffness: 260, damping: 24, mass: 0.55 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 260, damping: 24, mass: 0.55 });
+
+  const spotlightX = useMotionValue(50);
+  const spotlightY = useMotionValue(50);
+  const spotlightOpacity = useMotionValue(0);
+  const smoothSpotlightOpacity = useSpring(spotlightOpacity, { stiffness: 280, damping: 28 });
+
+  const sheenBackground = useMotionTemplate`radial-gradient(380px circle at ${spotlightX}% ${spotlightY}%, rgba(255, 255, 255, 0.13), rgba(255, 85, 26, 0.055) 36%, transparent 66%)`;
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (prefersReducedMotion || event.pointerType === 'touch') return;
+    if (prefersReducedMotion || event.pointerType !== 'mouse') return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-    setSpotlight({ x, y, active: true });
+    const px = (event.clientX - rect.left) / rect.width;
+    const py = (event.clientY - rect.top) / rect.height;
+
+    spotlightX.set(px * 100);
+    spotlightY.set(py * 100);
+    spotlightOpacity.set(1);
+
+    // Subtle desktop 3D Liquid Glass tilt (±2.75deg max)
+    rawRotateY.set((px - 0.5) * 5.5);
+    rawRotateX.set(-(py - 0.5) * 5.5);
+  };
+
+  const handlePointerReset = () => {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+    spotlightOpacity.set(0);
   };
 
   return (
@@ -80,9 +110,19 @@ function GlassProjectCard({
         delay: prefersReducedMotion ? 0 : Math.min(index * 0.04, 0.16),
         ease: [0.16, 1, 0.3, 1],
       }}
+      style={
+        prefersReducedMotion
+          ? undefined
+          : {
+              transformPerspective: 1100,
+              rotateX,
+              rotateY,
+            }
+      }
       onPointerMove={handlePointerMove}
-      onPointerLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-      className="group relative overflow-hidden rounded-3xl liquid-glass hover:border-white/[0.26] transition-[border-color,box-shadow] duration-200"
+      onPointerLeave={handlePointerReset}
+      onPointerCancel={handlePointerReset}
+      className="group relative overflow-hidden rounded-3xl liquid-glass hover:border-white/[0.26] transition-[border-color,box-shadow] duration-200 will-change-transform"
     >
       {/* Top Specular Glass Rim Catch-Light */}
       <div
@@ -92,12 +132,12 @@ function GlassProjectCard({
 
       {/* Pointer-Tracked Optical Sheen (desktop only) */}
       {!prefersReducedMotion && (
-        <div
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+          className="pointer-events-none absolute inset-0 z-10"
           style={{
-            opacity: spotlight.active ? 1 : 0,
-            background: `radial-gradient(380px circle at ${spotlight.x}% ${spotlight.y}%, rgba(255, 255, 255, 0.12), rgba(255, 85, 26, 0.05) 36%, transparent 66%)`,
+            opacity: smoothSpotlightOpacity,
+            background: sheenBackground,
           }}
         />
       )}

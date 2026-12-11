@@ -7,9 +7,11 @@ export interface ShowcaseScreen {
 
 export interface ShowcaseSplash {
   title: string;
+  subtitle?: string;
   background: string;
   imageSrc?: string;
   imageAlt?: string;
+  icon?: 'wallet' | 'timer';
 }
 
 interface FloatingMobileShowcaseProps {
@@ -109,29 +111,84 @@ export function FloatingMobileShowcase({
               />
             </>
           ) : (
-            <div className="flex flex-col items-center justify-center gap-[2.2cqw] px-[2cqw]">
-              <svg
-                viewBox="0 0 48 48"
-                fill="none"
+            <div className="relative flex h-full w-full flex-col items-center justify-center gap-[1.8cqw] px-[2cqw]">
+              <div
                 aria-hidden="true"
-                className="w-[7.2cqw] h-[7.2cqw] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.16)]"
-              >
-                <circle cx="24" cy="26" r="15" stroke="currentColor" strokeWidth="4" />
-                <path d="M19 6h10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-                <path
-                  d="M17.5 26.5L22 31L31.5 20.5"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span
-                style={{ fontSize: '2.25cqw', letterSpacing: '0.06em' }}
-                className="font-display font-extrabold text-white text-center leading-tight uppercase"
-              >
-                {splash.title}
-              </span>
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 62%)',
+                }}
+              />
+              {splash.icon === 'wallet' ? (
+                <div
+                  style={{ borderRadius: '2cqw' }}
+                  className="relative flex h-[7.6cqw] w-[7.6cqw] items-center justify-center bg-white/14 ring-1 ring-white/25 shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+                >
+                  <svg
+                    viewBox="0 0 48 48"
+                    fill="none"
+                    aria-hidden="true"
+                    className="h-[4.8cqw] w-[4.8cqw] text-white"
+                  >
+                    <path
+                      d="M11 16.5C11 13.462 13.462 11 16.5 11H32.5C34.433 11 36 12.567 36 14.5V16.5H11Z"
+                      fill="currentColor"
+                      fillOpacity="0.45"
+                    />
+                    <rect
+                      x="9"
+                      y="15.5"
+                      width="30"
+                      height="21.5"
+                      rx="5.5"
+                      fill="currentColor"
+                    />
+                    <rect
+                      x="28"
+                      y="22.5"
+                      width="11"
+                      height="7.5"
+                      rx="3.75"
+                      fill="#006B47"
+                    />
+                    <circle cx="32.2" cy="26.25" r="1.75" fill="#A7F3D0" />
+                  </svg>
+                </div>
+              ) : (
+                <svg
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  aria-hidden="true"
+                  className="relative h-[7.2cqw] w-[7.2cqw] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.16)]"
+                >
+                  <circle cx="24" cy="26" r="15" stroke="currentColor" strokeWidth="4" />
+                  <path d="M19 6h10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                  <path
+                    d="M17.5 26.5L22 31L31.5 20.5"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
+              <div className="relative flex flex-col items-center gap-[0.45cqw]">
+                <span
+                  style={{ fontSize: '2.4cqw', letterSpacing: '0.02em' }}
+                  className="font-display font-extrabold text-white text-center leading-tight"
+                >
+                  {splash.title}
+                </span>
+                {splash.subtitle && (
+                  <span
+                    style={{ fontSize: '1.1cqw', letterSpacing: '0.12em' }}
+                    className="font-medium text-emerald-100/85 text-center uppercase"
+                  >
+                    {splash.subtitle}
+                  </span>
+                )}
+              </div>
             </div>
           )}
         </div>

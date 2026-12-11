@@ -5,6 +5,10 @@ import { EXPERIENCE_TIMELINE } from '../data/portfolioData';
 import { ScrollGlassGlint } from './ScrollGlassGlint';
 
 const TECH_MARQUEE_ITEMS = [
+  'React',
+  'TypeScript',
+  'Express',
+  'Gemini API',
   'Laravel',
   'Symfony',
   'PHP',
@@ -12,8 +16,6 @@ const TECH_MARQUEE_ITEMS = [
   'Android',
   'Flutter',
   'React Native',
-  'TypeScript',
-  'React',
   'Tailwind CSS',
   'Advantech IoT',
 ];

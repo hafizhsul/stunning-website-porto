@@ -20,6 +20,36 @@ const SCOPES = [
 ];
 const TIMELINES = ['Immediately', 'This month', 'Flexible'];
 
+interface EastJavaTimeStatus {
+  timeLabel: string;
+  responseNote: string;
+}
+
+function getEastJavaTimeStatus(): EastJavaTimeStatus {
+  const now = new Date();
+  const timeLabel = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(now);
+
+  const hourPart = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    hour12: false,
+  }).format(now);
+  const hour = Number.parseInt(hourPart, 10);
+  const isWorkHours = !Number.isNaN(hour) && hour >= 8 && hour < 21;
+
+  return {
+    timeLabel: `${timeLabel} WIB`,
+    responseNote: isWorkHours
+      ? 'Usually replies within a few hours'
+      : 'Outside 08:00-21:00 WIB · Usually replies next morning',
+  };
+}
+
 export function ContactDrawer({
   isOpen,
   initialScope,
@@ -33,12 +63,22 @@ export function ContactDrawer({
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [wibStatus, setWibStatus] = useState<EastJavaTimeStatus>(() => getEastJavaTimeStatus());
 
   const prefersReducedMotion = useReducedMotion();
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useModalA11y(isOpen, drawerRef, closeButtonRef);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setWibStatus(getEastJavaTimeStatus());
+    const timer = window.setInterval(() => {
+      setWibStatus(getEastJavaTimeStatus());
+    }, 30_000);
+    return () => window.clearInterval(timer);
+  }, [isOpen]);
 
   useEffect(() => {
     if (initialScope && SCOPES.includes(initialScope)) {
@@ -145,16 +185,20 @@ export function ContactDrawer({
             className="relative z-10 flex h-full w-full max-w-lg flex-col liquid-glass-modal border-y-0 border-r-0"
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-white/[0.1] bg-white/[0.03] px-5 sm:px-8 py-4 sm:py-5">
-              <div>
+            <div className="flex items-start justify-between gap-4 border-b border-white/[0.1] bg-white/[0.03] px-5 sm:px-8 py-4 sm:py-5">
+              <div className="min-w-0">
                 <h2
                   id="contact-drawer-title"
                   className="font-display text-lg font-bold text-white"
                 >
                   Get in Touch with Hafizh
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
-                  East Java, Indonesia (WIB / UTC+7) · Open to work &amp; collaboration
+                <p className="mt-1 text-xs text-zinc-300">
+                  East Java, Indonesia ·{' '}
+                  <span className="font-mono tabular-nums text-white">{wibStatus.timeLabel}</span>
+                </p>
+                <p className="mt-0.5 text-xs text-zinc-400">
+                  {wibStatus.responseNote}
                 </p>
               </div>
               <button
