@@ -277,30 +277,30 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Fitness & Health',
     role: 'Flutter Developer',
     stack: ['Flutter', 'Dart'],
-    image: '/assets/aistudio/Screenshot_1787474338_039ddeeb.webp',
+    image: '/assets/hafizh/intervalfit-2.webp',
     gallery: [
-      '/assets/aistudio/Screenshot_1787474262_53272919.webp',
-      '/assets/aistudio/Screenshot_1787474338_039ddeeb.webp',
-      '/assets/aistudio/Screenshot_1787474329_093c8001.webp',
-      '/assets/aistudio/Screenshot_1787474349_3e83e73c.webp',
+      '/assets/hafizh/intervalfit-1.webp',
+      '/assets/hafizh/intervalfit-2.webp',
+      '/assets/hafizh/intervalfit-3.webp',
+      '/assets/hafizh/intervalfit-4.webp',
     ],
     floatingShowcase: {
       gradient: 'linear-gradient(128deg, #FFE4D4 0%, #FFB085 48%, #F25A24 100%)',
       screens: [
         {
-          src: '/assets/aistudio/Screenshot_1787474262_53272919.webp',
+          src: '/assets/hafizh/intervalfit-1.webp',
           alt: 'IntervalFit home screen with workout session presets',
         },
         {
-          src: '/assets/aistudio/Screenshot_1787474338_039ddeeb.webp',
+          src: '/assets/hafizh/intervalfit-2.webp',
           alt: 'IntervalFit active circular 02:57 workout timer screen',
         },
         {
-          src: '/assets/aistudio/Screenshot_1787474329_093c8001.webp',
+          src: '/assets/hafizh/intervalfit-3.webp',
           alt: 'IntervalFit session overview bottom sheet before starting',
         },
         {
-          src: '/assets/aistudio/Screenshot_1787474349_3e83e73c.webp',
+          src: '/assets/hafizh/intervalfit-4.webp',
           alt: 'IntervalFit session complete summary modal',
         },
       ],
