@@ -204,6 +204,48 @@ export const CASE_STUDIES: CaseStudy[] = [
     projectInquiryScope: 'Web Application',
   },
   {
+    id: 'pa-logistik',
+    title: 'PA Logistik',
+    client: 'Personal Product',
+    category: 'Full-stack',
+    sector: 'Procurement & Field Logistics',
+    year: '2026',
+    role: 'Full-Stack Engineer',
+    stack: ['React 19', 'TypeScript', 'Express', 'Tailwind CSS'],
+    image: '/assets/hafizh/pa-logistik.webp',
+    gallery: [
+      '/assets/hafizh/pa-logistik.webp',
+      '/assets/hafizh/pa-logistik-2.webp',
+      '/assets/hafizh/pa-logistik-3.webp',
+    ],
+    imageAlt:
+      'PA Logistik procurement and field logistics workspace showing KPI cards, procurement value trend chart, site budget allocation, and material request queue',
+    featuredSpan: 'standard',
+    summary:
+      'Full-stack field material procurement and logistics tracking workspace with multi-role RBAC approval workflows, remote site budget tracking, SKU inventory restocking, and A4 purchase order printing.',
+    outcomeHeadline: '3 RBAC Personas · 3 Camp & Depot Sites · Express API',
+    overview:
+      'Coordinating material requests across remote project camps, warehouse inventory, and project approvers requires strict role-based workflow gates, real-time site budget visibility, and an auditable trail from draft to delivery.',
+    architectureNote:
+      'React 19 + TypeScript + Tailwind CSS v4 frontend paired with an Express API enforcing role-scoped workflow transitions (Field Staff, Logistics Admin, Project Approver), ref-counted accessible drawers/modals, and print-ready A4 purchase orders.',
+    userFocusNote:
+      'Instant operational role switcher with custom operator sign-in, slide-over Request Detail and New Request drawers with live site budget checks, low-stock restock controls, and CSV-exportable immutable audit log.',
+    highlights: [
+      'Built a multi-role procurement pipeline (Draft, Pending Approval, Approved, In Transit, Delivered, Rejected) with role-enforced actions across 3 remote sites (Segah Site A, Segah Site B, Madiun Depot).',
+      'Implemented interactive procurement value/volume trend charts, site allocation donut filtering, warehouse SKU inventory restocking, and A4 purchase order printing.',
+      'Added accessible keyboard-trapped drawers/modals, skip navigation, and an immutable CSV-exportable audit trail.',
+    ],
+    metrics: [
+      { label: 'Workflow Roles', value: '3 RBAC Personas' },
+      { label: 'Site Budgets', value: '3 Camp & Depot Sites' },
+      { label: 'Core Stack', value: 'React 19 · TS · Express' },
+    ],
+    links: {
+      source: 'https://github.com/hafizhsul/dashboard-logistic',
+    },
+    projectInquiryScope: 'Web Application',
+  },
+  {
     id: 'saku',
     title: 'Saku',
     client: 'Personal Product',
