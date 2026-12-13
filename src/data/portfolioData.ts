@@ -460,25 +460,26 @@ export const CASE_STUDIES: CaseStudy[] = [
     imageAlt: 'IntervalFit Flutter app showcased across four real floating mobile screenshots',
     featuredSpan: 'standard',
     summary:
-      'Quick-setup interval timer designed for high legibility mid-workout, featuring automatic voice countdown cues for completely hands-free training sessions.',
-    outcomeHeadline: 'Hands-free voice countdown · High-legibility timer UI',
+      'Quick-setup interval timer designed for high legibility mid-workout with automatic voice countdown cues, paired with an interactive browser simulator live on Vercel.',
+    outcomeHeadline: 'Hands-free voice countdown · Live browser simulator on Vercel',
     overview:
-      'During high-intensity workouts, glancing at tiny timer text or tapping screens with sweaty hands breaks rhythm. IntervalFit streamlines setup into seconds and guides athletes audibly through work and rest blocks.',
+      'During high-intensity workouts, glancing at tiny timer text or tapping screens with sweaty hands breaks rhythm. IntervalFit streamlines setup into seconds in Flutter and Dart, alongside an interactive React + TypeScript web companion & phone simulator so visitors can test the timer and voice cues directly in the browser.',
     architectureNote:
-      'Built in Flutter and Dart with deterministic interval state transitions and integrated automated voice countdown cues.',
+      'Built in Flutter and Dart with deterministic interval state transitions, paired with a React + TypeScript browser simulator using Web Speech / Web Audio countdown cues and localStorage persistence.',
     userFocusNote:
-      'Oversized high-contrast countdown numerals readable from across a room, paired with minimal single-tap workout presets.',
+      'Oversized high-contrast countdown numerals readable from across a room, paired with minimal single-tap workout presets and live browser testing.',
     highlights: [
       'Created rapid work/rest interval configuration so users can start training in seconds without nested menus.',
       'Implemented automatic voice countdown announcements for eyes-free transitions between exercise rounds.',
-      'Crafted bold, high-contrast workout timer screens optimized for glanceability during movement.',
+      'Shipped an interactive web companion and browser phone simulator live on Vercel so visitors can test every phase, audio cue, and custom preset without installing the app.',
     ],
     metrics: [
       { label: 'Framework', value: 'Flutter · Dart' },
       { label: 'Interaction Mode', value: 'Hands-Free Voice' },
-      { label: 'Availability', value: 'Open Source' },
+      { label: 'Interactive Demo', value: 'Live on Vercel' },
     ],
     links: {
+      live: 'https://intervalfit-live-518x.vercel.app',
       source: 'https://github.com/hafizhsul/interval-fit',
     },
     projectInquiryScope: 'Mobile App Development',
