@@ -419,45 +419,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Fitness & Health',
     role: 'Flutter Developer',
     stack: ['Flutter', 'Dart'],
-    image: '/assets/hafizh/intervalfit-2.webp',
+    image: '/assets/hafizh/intervalfit-live.webp',
     gallery: [
-      '/assets/hafizh/intervalfit-1.webp',
-      '/assets/hafizh/intervalfit-2.webp',
-      '/assets/hafizh/intervalfit-3.webp',
-      '/assets/hafizh/intervalfit-4.webp',
+      '/assets/hafizh/intervalfit-live.webp',
+      '/assets/hafizh/intervalfit-live-2.webp',
     ],
-    floatingShowcase: {
-      gradient: 'linear-gradient(125deg, #FFDCC7 0%, #FF935E 52%, #E84B18 100%)',
-      splash: {
-        title: 'Interval Fit',
-        background: '#040507',
-        imageSrc: '/assets/hafizh/intervalfit-splash.jpeg',
-        imageAlt: 'IntervalFit app splash screen showing logo and tagline',
-      },
-      screens: [
-        {
-          src: '/assets/hafizh/intervalfit-1.webp',
-          alt: 'IntervalFit home screen with workout session presets',
-          topCapColor: '#FAF8F5',
-        },
-        {
-          src: '/assets/hafizh/intervalfit-2.webp',
-          alt: 'IntervalFit active circular 02:57 workout timer screen',
-          topCapColor: '#FAF8F5',
-        },
-        {
-          src: '/assets/hafizh/intervalfit-3.webp',
-          alt: 'IntervalFit session overview bottom sheet before starting',
-          topCapColor: '#8B8986',
-        },
-        {
-          src: '/assets/hafizh/intervalfit-4.webp',
-          alt: 'IntervalFit session complete summary modal',
-          topCapColor: '#767471',
-        },
-      ],
-    },
-    imageAlt: 'IntervalFit Flutter app showcased across four real floating mobile screenshots',
+    imageAlt:
+      'IntervalFit live landing page and interactive browser workout simulator showing TRACK hero, RUN COMPLETED card, and phone simulator',
     featuredSpan: 'standard',
     summary:
       'Quick-setup interval timer designed for high legibility mid-workout with automatic voice countdown cues, paired with an interactive browser simulator live on Vercel.',
