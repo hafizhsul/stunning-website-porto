@@ -102,7 +102,7 @@ export function HeroSection({ onSelectDiscipline }: HeroSectionProps) {
                   ? undefined
                   : { y: scrollPortraitY, scale: scrollPortraitScale }
               }
-              className="h-[84%] sm:h-[93%] lg:h-[100%] w-auto max-w-none object-contain object-bottom origin-bottom select-none"
+              className="max-md:translate-x-[24vw] h-[84%] sm:h-[93%] lg:h-[100%] w-auto max-w-none object-contain object-bottom origin-bottom select-none"
             />
           </motion.div>
         )}

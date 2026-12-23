@@ -31,7 +31,7 @@ export function FooterSection({
   onOpenCommandPalette,
   onOpenResume,
 }: FooterSectionProps) {
-  const [localTime, setLocalTime] = useState<string>(() => formatWibTime());
+  const [localTime, setLocalTime] = useState('');
   const ctaCardRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 

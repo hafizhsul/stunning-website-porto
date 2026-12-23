@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, FileText } from 'lucide-react';
 import { MagneticButton } from './MagneticButton';
+import { PROFILE } from '../data/portfolioData';
 
 interface AboutSectionProps {
   onOpenContact: (defaultScope?: string) => void;
@@ -38,8 +39,9 @@ export function AboutSection({ onOpenContact, onOpenResume }: AboutSectionProps)
           className="md:col-span-7 md:pl-4 lg:pl-8 md:pt-2"
         >
           <p className="font-display text-lg sm:text-xl md:text-[23px] lg:text-[25px] font-semibold leading-[1.4] tracking-[-0.015em] text-zinc-100 max-w-xl">
-            I&apos;m a software engineer focused on building clean web apps, mobile products, and
-            reliable IT systems that solve real-world problems.
+            I&apos;m {PROFILE.fullName}, a software engineer in {PROFILE.location}.
+            I worked on PT INKA&apos;s e-procurement portal and built Saku, an offline
+            budgeting app.
           </p>
 
           <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 max-w-xl">

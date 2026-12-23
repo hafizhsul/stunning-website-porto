@@ -98,34 +98,6 @@ export default function App() {
     };
   }, []);
 
-  // Synchronize canonical link and absolute OpenGraph/Twitter URLs for SPA hosting
-  useEffect(() => {
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
-    const absoluteOgImage = `${window.location.origin}/og-card.png`;
-
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = canonicalUrl;
-
-    const upsertMeta = (attr: 'property' | 'name', key: string, value: string) => {
-      let meta = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.setAttribute(attr, key);
-        document.head.appendChild(meta);
-      }
-      meta.content = value;
-    };
-
-    upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:image', absoluteOgImage);
-    upsertMeta('name', 'twitter:image', absoluteOgImage);
-  }, []);
-
   // Scroll-spy for active nav state
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
