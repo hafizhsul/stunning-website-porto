@@ -39,9 +39,8 @@ export function AboutSection({ onOpenContact, onOpenResume }: AboutSectionProps)
           className="md:col-span-7 md:pl-4 lg:pl-8 md:pt-2"
         >
           <p className="font-display text-lg sm:text-xl md:text-[23px] lg:text-[25px] font-semibold leading-[1.4] tracking-[-0.015em] text-zinc-100 max-w-xl">
-            I&apos;m {PROFILE.fullName}, a software engineer in {PROFILE.location}.
-            I worked on PT INKA&apos;s e-procurement portal and built Saku, an offline
-            budgeting app.
+            I&apos;m {PROFILE.fullName}, a software engineer based in {PROFILE.location}.
+            I build web and mobile apps, developer tools, and dashboards for monitoring IoT devices.
           </p>
 
           <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 max-w-xl">

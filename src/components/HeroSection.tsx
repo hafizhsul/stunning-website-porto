@@ -93,15 +93,17 @@ export function HeroSection({ onSelectDiscipline }: HeroSectionProps) {
             className="pointer-events-none absolute inset-x-0 -bottom-8 top-12 sm:top-6 lg:top-4 flex items-end justify-center overflow-hidden"
           >
             <motion.img
-              src={PROFILE.heroBackdropImage}
+              src={PROFILE.portraitImage}
+              fetchPriority="high"
               alt={`Portrait of ${PROFILE.fullName}`}
               referrerPolicy="no-referrer"
               onError={() => setImageError(true)}
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { y: scrollPortraitY, scale: scrollPortraitScale }
-              }
+              style={{
+                maskImage: `url(${PROFILE.portraitMask})`,
+                maskSize: '100% 100%',
+                maskRepeat: 'no-repeat',
+                ...(prefersReducedMotion ? {} : { y: scrollPortraitY, scale: scrollPortraitScale }),
+              }}
               className="max-md:translate-x-[24vw] h-[84%] sm:h-[93%] lg:h-[100%] w-auto max-w-none object-contain object-bottom origin-bottom select-none"
             />
           </motion.div>

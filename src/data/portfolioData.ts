@@ -80,8 +80,8 @@ export const PROFILE = {
   githubHandle: '@hafizhsul',
   linkedinUrl: 'https://linkedin.com/in/hafizhsulthan',
   whatsappUrl: 'https://wa.me/6282235769474',
-  portraitImage: '/assets/hafizh/portrait.webp',
-  heroBackdropImage: '/assets/hafizh/hero-cutout.png',
+  portraitImage: '/assets/hafizh/hafizh-sulthan-bachtiyar.jpg',
+  portraitMask: '/assets/hafizh/hero-cutout.png',
   education: {
     degree: "Associate's Degree in Information Technology (D3 Teknologi Informasi)",
     institution: 'Politeknik Negeri Madiun',

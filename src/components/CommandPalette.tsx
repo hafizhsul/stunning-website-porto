@@ -90,7 +90,7 @@ export function CommandPalette({
         id: 'sec-experience',
         group: 'Sections',
         label: 'Experience',
-        meta: 'Work history at PT INKA, Bangkit, Eforel, Kominfo, CV Pramita',
+        meta: 'PT INKA, Bangkit, Eforel, Kominfo, CV Pramita',
         icon: 'arrow',
         onSelect: () => {
           onClose();
